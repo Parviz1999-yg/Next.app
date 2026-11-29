@@ -7,7 +7,12 @@ One NEX product, delivered through two clients:
 TA, FM, PA and MI are workspaces inside one consistent editor environment. NEX is not a set of unrelated standalone web pages.
 
 ## Current phase
-**Phase 0 — Product architecture and interface audit.** No legacy studio source files have been changed by this repository.
+**Phase 1 — Shared frontend prototype.** The initial React + TypeScript + Vite shell is present. It is not yet production-ready: the latest GitHub Actions build failed at the web build step, and runtime/device validation remains outstanding.
+
+## Project control
+**[Open the authoritative project journal](PROJECT_JOURNAL.md).**
+
+All requirements, completed work, blockers, acceptance criteria and next tasks are tracked in that single journal. Update it after every implementation or verification task.
 
 ## Product rules
 1. One editor shell and one design system across all studios.
@@ -19,6 +24,7 @@ TA, FM, PA and MI are workspaces inside one consistent editor environment. NEX i
 7. Preview is an interactive editing surface, not a decorative video frame.
 
 ## Documentation
+- [Authoritative project journal](PROJECT_JOURNAL.md)
 - [Product architecture](docs/PRODUCT_ARCHITECTURE.md)
 - [Existing studio UI audit](docs/STUDIO_UI_AUDIT.md)
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
@@ -32,4 +38,4 @@ TA, FM, PA and MI are workspaces inside one consistent editor environment. NEX i
 ## Planned technology direction
 TypeScript-first shared domain contracts, React-based Web client, React Native-based Android client, shared editor core and studio contracts. Backend and cloud persistence follow only after the local editor workflow is validated.
 
-This stack is a direction, not an implemented application. 
+This stack is a direction, not an implemented application.
