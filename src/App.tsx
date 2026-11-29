@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, ArrowRight, AudioLines, Check, ChevronDown, CircleHelp,
-  Clock3, Clapperboard, Copy, Download, Ellipsis, Eye, Film, FolderOpen,
+  Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
   Layers3, LayoutGrid, Maximize2, Menu, MoreHorizontal, Pause, Play,
   Plus, Redo2, Save, Settings2, Sparkles, Square, Undo2, WandSparkles,
   X
@@ -77,7 +77,7 @@ function App() {
   const formatTime = (seconds: number) => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   const selectStudio = (id: StudioId) => {
     setStudio(id); setStep(0); setElapsed(0); setPlaying(false); setSceneIndex(0);
-    setShowStudioMenu(false); setNotice(`${studios.find(s => s.id === id)?.name} ochildi`);
+    setNotice(`${studios.find(s => s.id === id)?.name} ochildi`);
   };
   const changeDuration = (delta: number) => setScenes(old => old.map((s, i) => i === sceneIndex ? { ...s, duration: Math.max(1, Math.min(30, s.duration + delta)) } : s));
   const seekScene = (index: number) => {
