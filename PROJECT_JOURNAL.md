@@ -1,0 +1,253 @@
+# NEX / Next.app — Yagona loyiha jurnali
+
+**Jurnal holati:** faol boshqaruv hujjati  
+**Boshlangan sana:** 2026-11-29  
+**Asosiy repozitoriy:** `Parviz1999-yg/Next.app`  
+**Legacy / etalon repozitoriy:** `Parviz1999-yg/NEX`
+
+> **Bosh qoida:** loyiha bo‘yicha barcha keyingi ishlar avval shu jurnalga qarab rejalashtiriladi. Vazifa faqat kod yozilgani bilan bajarilgan hisoblanmaydi: tegishli tekshiruvdan o‘tishi va natijasi qayd etilishi shart. Har bir ish yakunida jurnal yangilanadi.
+
+## 1. Loyihaning aniq maqsadi
+
+NEX — Reels va qisqa vizual kontent tayyorlash uchun **bitta yaxlit, professional ijodiy muharrir**. U ikki mijoz ilovada ishlaydi:
+
+1. **NEX Web** — brauzerda ishlaydigan to‘liq muharrir.
+2. **NEX Android** — telefonda sensorli boshqaruvga moslashtirilgan alohida Android ilovasi.
+
+Bu ikki mustaqil mahsulot emas: loyiha modeli, studiya mantiqi, dizayn tili, vaqt hisoblash qoidalari va asosiy tahrirlash xatti-harakati umumiy bo‘ladi. Android oddiy siqilgan desktop sahifa yoki WebView bo‘lib qolmaydi.
+
+**Yakuniy natija:** foydalanuvchi TA, FM, PA yoki MI studiyasini tanlaganda, studiyaga xos mazmun bilan ishlaydi, lekin 01–07 sozlash jarayoni, yakuniy Studio muhiti, boshqaruv tugmalari, preview, sahnalar, timeline, vaqt va navigatsiya bir xil joylashuv hamda xatti-harakatga ega bo‘ladi. Ilova ixcham, tushunarli, mobilga mos va professional darajada ishonchli bo‘lishi kerak.
+
+## 2. O‘zgarmas mahsulot qarorlari
+
+### 2.1. Studiyalar
+- **TA — Tavsiya akkaunt:** asosiy etalon. Original `NEX` repozitoriysidagi TA manba fayllari foydalanuvchining alohida ruxsatisiz o‘zgartirilmaydi.
+- **FM — Foydali manba:** faol studiya.
+- **PA — Postulat va aksiomlar:** faol studiya. Eski QF yo‘nalishi emas.
+- **MI — Maxsus iboralar:** faol studiya.
+- **QF:** eski modul, arxivda qoladi; faol studiyalar ro‘yxatiga qaytarilmaydi.
+
+### 2.2. Umumiy interfeys
+Barcha faol studiyalarda quyidagilar bir xil bo‘lishi shart:
+- bosh panel, studio identifikatori va loyiha nomi;
+- 01–07 bosqich navigatsiyasi, progress ko‘rinishi va bosqichlar orasida o‘tish;
+- bosqich sarlavhasi, izohlar, validatsiya va oldingi/keyingi tugmalari;
+- yakuniy Studio sahifasining tuzilishi;
+- 9:16 preview maydoni;
+- sahna tanlash, sahna ro‘yxati va timeline;
+- tanlangan sahna mazmunini tahrirlash paneli;
+- sahna davomiyligi va umumiy rolik vaqti;
+- play, pause, resume, restart va stop boshqaruvlari;
+- yozib olish (recording) rejimiga kirish, pauza va undan qaytish;
+- studiyaga qaytish, bosh sahifaga qaytish va “Yangi Reels” amali;
+- loading, empty, disabled, error va success holatlari.
+
+Studiya o‘ziga xos maydonlar va kontent mantiqini beradi, lekin umumiy navigatsiya yoki tugmalar joylashuvini mustaqil o‘zgartirmaydi.
+
+### 2.3. 01–07 bosqichlari
+- Har bir studiyada yetti bosqichning joyi, raqami, navigatsiya xatti-harakati va vizual standarti bir xil.
+- Bosqich ichidagi matn va forma studiya mazmuniga moslashishi mumkin.
+- Masalan, PA’da qo‘lda palitra tanlash kerak bo‘lmasa, 05-bosqich olib tashlanmaydi; unda avtomatik vizual profil yoki qisqa tasdiq ko‘rsatiladi.
+- 07-bosqich — umumiy Studio ish muhiti.
+
+### 2.4. Dizayn va vizual til
+- Professional, ixcham, tartibli va o‘qilishi oson.
+- Gibrid yo‘nalish: realistik 3D/WebGL, 2D qatlamlar, shisha va metall materiallar.
+- Asosiy vizual kayfiyat: xrom / suyuq metall / shaffof metall / glass, yorqin ko‘k aksentlar.
+- Juda qorong‘i va xira ko‘rinish, pushti yoki och ko‘k ranglarning ustunligi, yashil rang asosiy palitra sifatida ishlatilmasin.
+- Ortiqcha bezak, katta bo‘sh joy, bir xil takrorlanuvchi fon va bir xil animatsiya qolipidan qochish.
+- Vizual effektlar aqlli tarzda turlicha bo‘lsin, lekin NEX brend identifikatsiyasi saqlansin.
+- 3D qatlam 2D qatlam ostida ko‘milib qolmasin; WebGL ishlamasa, o‘qiladigan 2D fallback bo‘lsin.
+- NEX outro’sida suyuq metall oqimi / yuvib ketish effekti bo‘lsin; outro barcha studiyalarda yagona umumiy standartdan foydalansin.
+- Animatsiya tahrirlashni tushunarli qilishi kerak, ishni sekinlashtirmasligi kerak.
+
+### 2.5. Vaqt, sahna va yozib olish
+- Rolik 30 soniyaga majburiy qattiq bog‘lanmaydi. Davomiylik sozlanadigan, studiya va sahna qoidalari bilan tekshiriladigan bo‘lishi kerak.
+- Sahna davomiyligi, umumiy vaqt, preview, timeline va playback bitta vaqt hisoblash mexanizmiga tayanadi.
+- Pause/resume playhead holatini saqlaydi; restart ijroni noldan boshlaydi, loyiha mazmunini o‘chirmaydi.
+- Yangi Reels joriy ishni o‘chirishdan oldin tasdiq so‘raydi.
+- Recording rejimida pause va ortga qaytish boshqaruvlari aniq ko‘rinadi.
+- Hozirgi ish jarayonida foydalanuvchi telefon ekranini tashqi usulda yozib oladi va musiqani tashqi ilovada qo‘shadi. Haqiqiy, sinovdan o‘tgan eksport tizimi yaratilmaguncha MP4 eksport bor deb aytilmaydi.
+
+## 3. Studiya bo‘yicha saqlanishi kerak bo‘lgan mantiq
+
+### TA — Tavsiya akkaunt
+- Etalon sifatida o‘rganiladi, lekin original manbasi ruxsatsiz tahrirlanmaydi.
+- Mavzu yo‘nalishlari: Kreativ / Ilm-fan / Texnologiya / Yumor.
+- Rol/g‘oya, bayon uslubi, vizual til, palitra, animatsiya va davomiylik kabi mazmuniy sozlamalar saqlanadi.
+- 1000K uslubidagi auditoriya ko‘rsatkich formati saqlanadi.
+- Boshqa studiyalar TA’ning manba kodini ko‘chirib o‘zgartirmaydi; umumiy komponentlardan foydalanadi.
+
+### FM — Foydali manba
+- Manba turlari: Sayt / YouTube / Telegram / Kitob.
+- Havola kiritish majburiy bo‘lmasin.
+- “Qayerdan, nima deb qidirish” yo‘riq maydoni muhim va saqlanishi shart.
+- NEX outro standarti va yuqori o‘ngdagi kichik miltillovchi NEX belgisi saqlansin.
+- Fonlarda 01–05 kabi keraksiz raqamli bezaklar bo‘lmasin.
+
+### PA — Postulat va aksiomlar
+- Falsafiy tamoyillar va ilmiy aksiomlarni ifodalashga xizmat qiladi.
+- QF’ning eski “fakt tekshiruvi” yo‘nalishi qayta tiklanmasin.
+- Keraksiz ilmiy yo‘nalish tanlovi faqat real mazmuniy foydasi bo‘lsa qoldiriladi.
+- Qo‘lda palitra tanlash bo‘lmasin; avtomatik vizual profil ishlatiladi.
+- Bir nechta suyuq metall tuslari, nisbatan kamroq yorqin 3D va aniq ko‘rinadigan qatlamlar qo‘llanadi.
+- Eski PA’dagi tushuncha/tasnif, bilim sohasi, qo‘llanish doirasi va cheklovlar kabi mazmuniy mantiq yo‘qolmasin.
+
+### MI — Maxsus iboralar
+- Iboraning muallifi, manbasi, ma’nosi va konteksti saqlansin.
+- Muallif haqida ma’lumot berish uchun alohida mazmuniy imkoniyat bo‘lsin.
+- Vizual yo‘nalish gibrid, animatsiya boshqaruvi aqlli avtomatik bo‘lsin.
+- Iboraga tegishli mualliflik/manba aniqligi ehtiyotkorlik bilan ko‘rsatiladi.
+- Sahna soni va 01–07 sozlash bosqichlari bir-biridan alohida tushunchalar.
+
+## 4. Texnik arxitektura yo‘nalishi
+
+- Web: React + TypeScript asosidagi muharrir.
+- Android: React Native asosidagi alohida sensorli ilova.
+- Umumiy qatlam: loyiha sxemasi, studiya ta’riflari, dizayn tokenlari, validatsiya, vaqt mexanizmi va render shartnomalari.
+- Backend va bulutli saqlash mahalliy muharrir jarayoni barqarorlashgandan keyin.
+- Studiyalar mustaqil plugin/definition sifatida ishlaydi; umumiy shell navigatsiya va interfeysni boshqaradi.
+- Loyihada studioId, schemaVersion, sahnalar, davomiylik, vizual sozlamalar va outro sozlamalari kabi ma’lumotlar aniq modelga ega bo‘ladi.
+- Har bir o‘zgarish kichik, tekshiriladigan commitlarda bajariladi.
+- Legacy HTML sahifalarini butunligicha yangi ilovaga ko‘chirib qo‘yish mumkin emas.
+
+## 5. Jurnal yuritish tartibi
+
+Holat belgilarining ma’nosi:
+- [x] **Bajarildi** — kod/hujjat mavjud va tegishli tekshiruvdan o‘tgan.
+- [~] **Qisman** — prototip yoki hujjat bor, lekin yakuniy mezon bajarilmagan.
+- [ ] **Bajarilmagan** — hali bajarilmagan.
+- [!] **To‘siq / xato** — ishni davom ettirishdan oldin muammo hal qilinishi kerak.
+
+Har bir vazifa uchun:
+1. vazifa ID va aniq natija;
+2. tegishli fayllar yoki modul;
+3. bajarilgan o‘zgarish;
+4. tekshiruv usuli va natijasi;
+5. keyingi vazifa qayd etiladi.
+
+“Bajarildi” belgisi faqat real tekshiruvdan keyin qo‘yiladi. Faqat kod yozish, commit qilish yoki reja tuzish yakuniy bajarilish hisoblanmaydi.
+
+## 6. Bajarilgan ishlar reyestri
+
+### 2026-11-29 — Arxitektura va audit
+- [x] **DONE-01** — `NEX` va `Next.app` repozitoriylari vazifasi ajratildi. Yangi mahsulot Next.app’da ishlab chiqiladi; NEX legacy/etalon manba bo‘lib qoladi.
+- [x] **DONE-02** — TA, FM, PA, MI manba tuzilmalari tekshirilib, frontend farqlari hujjatlashtirildi.
+- [x] **DONE-03** — TA himoyalangan etalon ekanligi, QF arxivda qolishi belgilandi.
+- [x] **DONE-04** — Web + Android yagona mahsulot arxitekturasi yozildi.
+- [x] **DONE-05** — 01–07 bosqichlari va umumiy Studio muhiti uchun UX shartnomasi yozildi.
+- [x] **DONE-06** — Amalga oshirish yo‘l xaritasi tuzildi.
+
+### 2026-11-29 — Birinchi frontend prototipi
+- [~] **PROTO-01** — Next.app’da React 18 + TypeScript + Vite asosidagi birinchi frontend prototipi yaratildi.
+- [~] **PROTO-02** — TA/FM/PA/MI tanlash va umumiy 01–07 navigatsiya prototipda qo‘shildi.
+- [~] **PROTO-03** — 07 Studio uchun 9:16 preview, sahnalar, matn tahriri, timeline, davomiylik boshqaruvi, play/pause/stop qo‘shildi.
+- [~] **PROTO-04** — Desktop va mobil ekranlar uchun boshlang‘ich responsive CSS yozildi.
+- [x] **DONE-07** — CI build workflow qo‘shildi.
+- [!] **BLOCK-01** — 2026-11-29 dagi GitHub Actions run `46288789918` muvaffaqiyatsiz yakunlandi. Node sozlash va dependency o‘rnatish bosqichlari o‘tgan, `Build web editor` bosqichi yiqilgan. Build xatosining aniq logi hali olinmagan; demak, ilova build’i muvaffaqiyatli deb hisoblanmaydi.
+
+**Muhim aniqlik:** prototipdagi 01–07 formalar hozircha umumiy namuna/placeholder. Studiya ma’lumotlari, haqiqiy generatorlar, barcha original mantiq va yakuniy vizual standart hali to‘liq ulangan emas. Android ilovasi hali yaratilmagan. Qurilmada real sinov va production eksport bajarilmagan.
+
+## 7. Umumiy ish rejasi — ustuvorlik bo‘yicha
+
+### 0-bosqich — Prototipni tekshiriladigan holatga keltirish
+- [!] **P0-01** — GitHub Actions build xatosining to‘liq logini olish va aniq sababini aniqlash.
+- [ ] **P0-02** — Build xatosini tuzatish; dependency lockfile va takrorlanuvchi build jarayonini ta’minlash.
+- [ ] **P0-03** — CI build’ni qayta ishga tushirish va muvaffaqiyatli yakunlanganini tasdiqlash.
+- [ ] **P0-04** — Web ilovani real brauzerda ochib, asosiy sahifalar va konsol xatolarini tekshirish.
+
+### 1-bosqich — Yagona Design System va Editor Shell
+- [ ] **UI-01** — Rang, tipografika, spacing, radius, o‘lcham va animatsiya tokenlarini yagona tizimga keltirish.
+- [ ] **UI-02** — Header, studio selector, loyiha nomi va saqlash holatini umumiy komponentga ajratish.
+- [ ] **UI-03** — 01–07 navigatsiya va bosqich konteynerlarini umumiy komponentga aylantirish.
+- [ ] **UI-04** — Oldingi/keyingi, orqaga qaytish, pauza va “Yangi Reels” tugmalarining joylashuvi va holatlarini standartlashtirish.
+- [ ] **UI-05** — Barcha studiyalarda bir xil yakuniy Studio layout yaratish.
+- [ ] **UI-06** — Mobil, planshet va desktop ko‘rinishlarini real ekranlarda tekshirish.
+
+### 2-bosqich — Umumiy Studio ish muhiti
+- [ ] **ST-01** — 9:16 preview’ni umumiy render host sifatida tashkil qilish.
+- [ ] **ST-02** — Sahnalar ro‘yxati, tanlangan sahna va inspector o‘zaro bog‘lanishini yakunlash.
+- [ ] **ST-03** — Timeline va yagona playhead/time engine yaratish.
+- [ ] **ST-04** — Play/pause/resume/restart/stop holatlarini bir xil ishlatish.
+- [ ] **ST-05** — Davomiylikni 30 soniyaga qattiq bog‘lamasdan, sozlanadigan va validatsiyalangan qilish.
+- [ ] **ST-06** — Recording rejimida pause, resume va ortga qaytishni TA darajasidagi aniq boshqaruvga keltirish.
+- [ ] **ST-07** — Outro’ni yagona vaqt modeliga qo‘shish; suyuq metall oqimi effektini barcha studiyalarda bir xil standartda ishlatish.
+- [ ] **ST-08** — “Yangi Reels” tasdig‘i va joriy loyiha ma’lumotini himoya qilish.
+- [ ] **ST-09** — Loading, error, empty, WebGL fallback va reduced-motion holatlarini qo‘shish.
+
+### 3-bosqich — Studiya mantiqlarini ulash
+- [ ] **MOD-01** — FM maydonlari va qidiruv yo‘riqlarini umumiy 01–07 tizimiga to‘liq ulash.
+- [ ] **MOD-02** — PA mazmuniy tasnifi, bilim sohasi, doira/cheklov va avtomatik vizual profilni ulash.
+- [ ] **MOD-03** — MI ibora, muallif, manba, ma’no va kontekst mantiqlarini ulash.
+- [ ] **MOD-04** — TA’ni faqat alohida ruxsat berilgandan keyin migratsiya qilish; hozircha etalon sifatida ishlatish.
+- [ ] **MOD-05** — Har bir studiya uchun validatsiya, script builder, scene model va renderer contract yaratish.
+- [ ] **MOD-06** — Har bir studiya bo‘yicha regression testlar yozish; bir studiya o‘zgarishi boshqasini buzmasligini tekshirish.
+
+### 4-bosqich — Vizual sifat va foydalanish qulayligi
+- [ ] **VIS-01** — Xrom/suyuq metall/gibrid vizual tizimni barcha studiyalarda bir xil sifatda joriy qilish.
+- [ ] **VIS-02** — Har safar bir xil bo‘lib qolmaydigan, ammo brendga mos aqlli vizual variantlarni ishlab chiqish.
+- [ ] **VIS-03** — 3D qatlam, 2D qatlam va WebGL fallback’ni tekshirish.
+- [ ] **VIS-04** — NEX intro/outro va kichik brend belgisi animatsiyalarini yagona standartga keltirish.
+- [ ] **VIS-05** — Telefon ekranida tugmalar, matnlar, preview va timeline kesilmasligini tekshirish.
+- [ ] **VIS-06** — Klaviatura, sensorli boshqaruv, kontrast va reduced-motion tekshiruvlari.
+
+### 5-bosqich — Web mahsulotini yakunlash
+- [ ] **WEB-01** — Web muharrirning barcha studiya oqimlarini to‘liq ishlatish.
+- [ ] **WEB-02** — Lokal draft saqlash va sahifa yangilanganda tiklash.
+- [ ] **WEB-03** — Brauzerlararo va responsive sinov.
+- [ ] **WEB-04** — Ishlab chiqarish build’i va deploy.
+- [ ] **WEB-05** — Yakuniy qabul sinovi va hujjatlarni yangilash.
+
+### 6-bosqich — Android ilovasi
+- [ ] **AND-01** — React Native Android loyihasini yaratish.
+- [ ] **AND-02** — Umumiy loyiha sxemasi, studio definitions va dizayn tokenlarini ulash.
+- [ ] **AND-03** — Mobil navigatsiya, 9:16 preview, scene strip va bottom-sheet inspector.
+- [ ] **AND-04** — Android back, safe area, ekran o‘lchami va sensorli boshqaruv.
+- [ ] **AND-05** — WebGL/render fallback va unumdorlik sinovi.
+- [ ] **AND-06** — Haqiqiy Android qurilmada recording/pause/resume sinovi.
+- [ ] **AND-07** — Android release build va yakuniy qabul sinovi.
+
+### 7-bosqich — Saqlash va sinxronlash
+- [ ] **SYNC-01** — Versiyalangan umumiy project schema’ni yakunlash.
+- [ ] **SYNC-02** — Lokal saqlash interfeysini barqarorlashtirish.
+- [ ] **SYNC-03** — Faqat lokal muharrir barqaror bo‘lgach, autentifikatsiya va backend API.
+- [ ] **SYNC-04** — Cloud save/load, konfliktlarni boshqarish va Web–Android sinxronlash.
+
+### Yakuniy qabul mezonlari
+- [ ] TA/FM/PA/MI bir xil 01–07 frontend va bir xil 07 Studio layout’dan foydalanadi.
+- [ ] Har bir studiyada o‘ziga xos mazmun va generator mantiqi saqlangan.
+- [ ] Bitta studiyadagi o‘zgarish boshqasini buzmaydi.
+- [ ] Preview, timeline va vaqt ko‘rsatkichlari doimo mos.
+- [ ] Pause/resume playhead’ni saqlaydi; restart loyiha mazmunini o‘chirmaydi.
+- [ ] 30 soniyalik majburiy cheklov yo‘q; vaqt sozlamalari ishlaydi.
+- [ ] Outro barcha studiyalarda bir xil umumiy mexanizm orqali ishlaydi.
+- [ ] Web ilova build va runtime sinovlaridan o‘tgan.
+- [ ] Android alohida ilova sifatida real qurilmada sinovdan o‘tgan.
+- [ ] TA manbasi ruxsatsiz o‘zgartirilmagan.
+- [ ] MP4 eksport mavjud deb faqat haqiqiy pipeline tekshirilgandan keyin e’lon qilinadi.
+
+## 8. Hozirgi navbatdagi yagona ish
+
+**NEXT-01 — Build xatosini aniqlash va tuzatish.**
+
+Sabab: hozirgi prototipning CI build’i yiqilgan. Build ishonchli bo‘lmaguncha yangi dizayn yoki yangi funksiyalarni ustma-ust qo‘shish xatoni yashirishi mumkin.
+
+Tugallanish sharti:
+1. `Build web editor` xatosining aniq sababi aniqlangan;
+2. kod yoki konfiguratsiya tuzatilgan;
+3. GitHub Actions build muvaffaqiyatli tugagan;
+4. natija ushbu jurnalning 6-bo‘limida qayd etilgan;
+5. keyin P0-04 — real brauzer sinoviga o‘tiladi.
+
+## 9. Har bir keyingi suhbat uchun ish protokoli
+
+1. Avval ushbu jurnalning oxirgi holati o‘qiladi.
+2. Faqat **Hozirgi navbatdagi yagona ish** bajariladi; bog‘liq kichik tekshiruvlar shu vazifa doirasida bo‘lishi mumkin.
+3. Ish boshlanishidan oldin tegishli fayllar va mavjud holat tekshiriladi.
+4. O‘zgarishlar kichik commitlarda amalga oshiriladi.
+5. Build/test yoki real vizual tekshiruv bajariladi.
+6. Natija, commit, xato yoki cheklov jurnalga yoziladi.
+7. Keyingi yagona ish belgilanadi.
+8. Foydalanuvchiga nima bajarilgani, nima bajarilmagani va keyingi qadam aniq aytiladi.
+
+**Bu jurnal — loyiha bo‘yicha yagona amaldagi reja va bajarilgan ishlar reyestri.** Boshqa eski reja bilan ziddiyat bo‘lsa, foydalanuvchining eng so‘nggi qarori va ushbu jurnalning yangilangan yozuvi ustuvor.
