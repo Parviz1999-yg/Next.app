@@ -146,16 +146,16 @@ Har bir vazifa uchun:
 - [x] **DONE-07** — CI build workflow qo‘shildi.
 - [x] **FIX-01** — CI logidan aniq sabab topildi: `src/App.tsx` ichida foydalanilmagan `X` importi va `showStudioMenu` / `setShowStudioMenu` state deklaratsiyalari TypeScript `noUnusedLocals` tekshiruvida build’ni to‘xtatgan.
 - [x] **FIX-02** — Ushbu uchta foydalanilmagan deklaratsiya olib tashlandi. Commit: `e72631835a7f4a3292a934f2973893ee3f572afe`.
-- [~] **FIX-03** — Tuzatishdan keyin yangi CI run ishga tushdi: [46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747). Tekshiruv davom etmoqda; build muvaffaqiyati hali tasdiqlanmagan.
+- [x] **FIX-03** — Tuzatishdan keyingi GitHub Actions run muvaffaqiyatli yakunlandi: [46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747). `Install dependencies` va `Build web editor` bosqichlari SUCCESS.
 
 **Muhim aniqlik:** prototipdagi 01–07 formalar hozircha umumiy namuna/placeholder. Studiya ma’lumotlari, haqiqiy generatorlar, barcha original mantiq va yakuniy vizual standart hali to‘liq ulangan emas. Android ilovasi hali yaratilmagan. Qurilmada real sinov va production eksport bajarilmagan.
 
 ## 7. Umumiy ish rejasi — ustuvorlik bo‘yicha
 
 ### 0-bosqich — Prototipni tekshiriladigan holatga keltirish
-- [!] **P0-01** — GitHub Actions build xatosining to‘liq logini olish va aniq sababini aniqlash.
-- [ ] **P0-02** — Build xatosini tuzatish; dependency lockfile va takrorlanuvchi build jarayonini ta’minlash.
-- [ ] **P0-03** — CI build’ni qayta ishga tushirish va muvaffaqiyatli yakunlanganini tasdiqlash.
+- [x] **P0-01** — GitHub Actions build xatosining to‘liq logi olindi; TypeScript unused declarations xatosi aniqlandi.
+- [x] **P0-02** — Foydalanilmagan `X` importi va `showStudioMenu` state deklaratsiyalari olib tashlandi. Dependency o‘rnatish bosqichi xatosiz o‘tdi.
+- [x] **P0-03** — CI build qayta ishga tushirildi va muvaffaqiyatli yakunlandi: [Run 46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747).
 - [ ] **P0-04** — Web ilovani real brauzerda ochib, asosiy sahifalar va konsol xatolarini tekshirish.
 
 ### 1-bosqich — Yagona Design System va Editor Shell
