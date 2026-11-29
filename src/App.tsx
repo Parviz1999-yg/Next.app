@@ -3,8 +3,7 @@ import {
   ArrowLeft, ArrowRight, AudioLines, Check, ChevronDown, CircleHelp,
   Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
   Layers3, LayoutGrid, Maximize2, Menu, MoreHorizontal, Pause, Play,
-  Plus, Redo2, Save, Settings2, Sparkles, Square, Undo2, WandSparkles,
-  X
+  Plus, Redo2, Save, Settings2, Sparkles, Square, Undo2, WandSparkles
 } from "lucide-react";
 
 type StudioId = "TA" | "FM" | "PA" | "MI";
@@ -42,7 +41,6 @@ function App() {
   const [elapsed, setElapsed] = useState(0);
   const [projectName, setProjectName] = useState("Yangi Reels loyihasi");
   const [mobilePanel, setMobilePanel] = useState(false);
-  const [showStudioMenu, setShowStudioMenu] = useState(false);
   const [notice, setNotice] = useState("Barcha o‘zgarishlar saqlandi");
   const currentStudio = studios.find(s => s.id === studio)!;
   const totalDuration = useMemo(() => scenes.reduce((sum, s) => sum + s.duration, 0), [scenes]);
