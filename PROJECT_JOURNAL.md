@@ -132,7 +132,7 @@ Har bir vazifa uchun:
 
 ### 2026-11-29 — Arxitektura va audit
 - [x] **DONE-01** — `NEX` va `Next.app` repozitoriylari vazifasi ajratildi. Yangi mahsulot Next.app’da ishlab chiqiladi; NEX legacy/etalon manba bo‘lib qoladi.
-- [x] **DONE-02** — TA, FM, PA, MI manba tuzilmalari tekshirilib, frontend farqlari hujjatlashtirildi.
+- [x] **DONE-02** — TA/FM/PA/MI manba tuzilmalari tekshirilib, frontend farqlari hujjatlashtirildi.
 - [x] **DONE-03** — TA himoyalangan etalon ekanligi, QF arxivda qolishi belgilandi.
 - [x] **DONE-04** — Web + Android yagona mahsulot arxitekturasi yozildi.
 - [x] **DONE-05** — 01–07 bosqichlari va umumiy Studio muhiti uchun UX shartnomasi yozildi.
@@ -144,7 +144,9 @@ Har bir vazifa uchun:
 - [~] **PROTO-03** — 07 Studio uchun 9:16 preview, sahnalar, matn tahriri, timeline, davomiylik boshqaruvi, play/pause/stop qo‘shildi.
 - [~] **PROTO-04** — Desktop va mobil ekranlar uchun boshlang‘ich responsive CSS yozildi.
 - [x] **DONE-07** — CI build workflow qo‘shildi.
-- [!] **BLOCK-01** — 2026-11-29 dagi GitHub Actions run `46288789918` muvaffaqiyatsiz yakunlandi. Node sozlash va dependency o‘rnatish bosqichlari o‘tgan, `Build web editor` bosqichi yiqilgan. Build xatosining aniq logi hali olinmagan; demak, ilova build’i muvaffaqiyatli deb hisoblanmaydi.
+- [x] **FIX-01** — CI logidan aniq sabab topildi: `src/App.tsx` ichida foydalanilmagan `X` importi va `showStudioMenu` / `setShowStudioMenu` state deklaratsiyalari TypeScript `noUnusedLocals` tekshiruvida build’ni to‘xtatgan.
+- [x] **FIX-02** — Ushbu uchta foydalanilmagan deklaratsiya olib tashlandi. Commit: `e72631835a7f4a3292a934f2973893ee3f572afe`.
+- [~] **FIX-03** — Tuzatishdan keyin yangi CI run ishga tushdi: [46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747). Tekshiruv davom etmoqda; build muvaffaqiyati hali tasdiqlanmagan.
 
 **Muhim aniqlik:** prototipdagi 01–07 formalar hozircha umumiy namuna/placeholder. Studiya ma’lumotlari, haqiqiy generatorlar, barcha original mantiq va yakuniy vizual standart hali to‘liq ulangan emas. Android ilovasi hali yaratilmagan. Qurilmada real sinov va production eksport bajarilmagan.
 
