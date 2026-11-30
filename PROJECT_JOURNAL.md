@@ -358,3 +358,13 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 - [x] Dastlabki build `46365214981` `MoreHorizontal` ishlatilmagan import sabab muvaffaqiyatsiz bo‘ldi.
 - [x] Import olib tashlandi: [commit e0613ad](https://github.com/Parviz1999-yg/Next.app/commit/e0613ad2d8620a81cbe10cc941866bf1f266ae90).
 - [!] Tuzatilgan build `46365272362` va deploy `46365272370` natijasi hali kutilmoqda.
+
+
+### UX-07-17 — Mobil 07 Studio preview biroz kattalashtirildi (2026-11-30)
+- [x] Foydalanuvchi avvalgi joylashuvni ma’qulladi va faqat preview oynasini biroz kattalashtirishni so‘radi; boshqa elementlar o‘zgartirilmadi.
+- [x] 9:16 preview balandligi 152 px dan 166 px ga oshirildi.
+- [x] Preview uchun ajratilgan fixed panel 214 px dan 228 px ga oshirildi; timeline va sozlamalar paneli boshlanish koordinatalari mos ravishda 228 px va 286 px ga surildi.
+- [x] O‘zgarish CSS bilan cheklangan: [commit 1718827](https://github.com/Parviz1999-yg/Next.app/commit/1718827bd6618c532d7e8b6b0df7ed23ae551a8e).
+- [!] Build/deploy va real telefondagi ko‘rinish tekshiruvi hali tasdiqlanishi kerak.
+
+**Keyingi yagona ish:** UX-07-17 build/deploy natijasini tekshirish; boshqa 07 Studio elementlariga tegmaslik.
