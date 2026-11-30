@@ -138,6 +138,13 @@ Har bir vazifa uchun:
 - [x] **DONE-05** — 01–07 bosqichlari va umumiy Studio muhiti uchun UX shartnomasi yozildi.
 - [x] **DONE-06** — Amalga oshirish yo‘l xaritasi tuzildi.
 
+### 2026-11-30 — GitHub Pages preview deploy
+- [x] **PAGES-01** — `vite.config.ts` ichida `base: "/Next.app/"` sozlandi.
+- [x] **PAGES-02** — `.github/workflows/deploy.yml` qo‘shildi; main push va manual dispatch uchun Pages deploy pipeline yaratildi.
+- [x] **PAGES-03** — Build run `46361290530` muvaffaqiyatli tugadi.
+- [x] **PAGES-04** — Deploy run `46361290524` muvaffaqiyatli tugadi; barcha deployment bosqichlari success.
+- [!] **P0-04** — Hosting deploy qilingan, lekin real brauzer/mobile viewport/console sinovi hali ochiq.
+
 ### 2026-11-30 — P0-04 muhit auditi
 - [x] **AUDIT-01** — Repository va CI workflow tekshirildi: hozircha build bor, lekin avtomatik preview deploy yo‘q.
 - [x] **AUDIT-02** — Interaktiv brauzer avtomatlashtirish vositasi ushbu ish muhitida mavjud emasligi aniqlandi.
@@ -237,22 +244,25 @@ Har bir vazifa uchun:
 
 **P0-04 — Web ilovani real brauzerda tekshirish.**
 
-Holat: [ ] bajarilmagan; hozircha muhit to‘sig‘i mavjud.
+Holat: [ ] qisman bajarilgan; hosting ishga tushgan, real brauzer sinovi qolgan.
 
 2026-11-30 tekshiruvi:
 - [x] Repository tarkibi va `package.json` tekshirildi: loyiha Vite asosidagi React/TypeScript web ilova.
-- [x] CI workflow tekshirildi: u faqat dependency o‘rnatish va production build bajaradi; preview deploy bosqichi yo‘q.
-- [x] Avvalgi GitHub Actions build muvaffaqiyati qayta tasdiqlandi: [Run 46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747).
-- [!] Ushbu ish muhitida interaktiv brauzer/Playwright/Computer Use vositasi aniqlanmadi; GitHub repository’da ham tayyor preview URL yoki deploy workflow topilmadi. Shu sababli real brauzer, mobil viewport va console tekshiruvi bajarilgan deb belgilab bo‘lmaydi.
+- [x] Vite base path `/Next.app/` qilib sozlandi.
+- [x] GitHub Pages deployment workflow yaratildi: `.github/workflows/deploy.yml`.
+- [x] GitHub Actions build muvaffaqiyatli: [Build run 46361290530](https://github.com/Parviz1999-yg/Next.app/actions/runs/46361290530).
+- [x] GitHub Pages deployment muvaffaqiyatli: [Deploy run 46361290524](https://github.com/Parviz1999-yg/Next.app/actions/runs/46361290524). Deploy job ichidagi build, Pages configure, artifact upload va deploy bosqichlari success.
+- [x] Kutilayotgan public Pages manzili: https://parviz1999-yg.github.io/Next.app/
+- [!] Ushbu ish muhitida interaktiv brauzer/Playwright/Computer Use vositasi aniqlanmadi. Shu sababli sahifaning vizual ko‘rinishi, browser console, network va mobil viewport sinovi hali bajarilmadi. Web sahifani tashqi ko‘rish vositasi orqali ochish ham muvaffaqiyatli bo‘lmadi; foydalanuvchi qurilmasida tekshirish zarur.
 
-P0-04’ni davom ettirish uchun:
-1. Web preview muhiti/URL ta’minlanadi (masalan, loyiha uchun tasdiqlangan hosting preview).
-2. Ilova real brauzerda ochiladi.
-3. TA/FM/PA/MI tanlash, 01–07 navigatsiya, 07 Studio, preview, sahna tanlash, timeline, playback va responsive mobil ko‘rinish tekshiriladi.
-4. Browser console va network xatolari qayd etiladi.
-5. Faqat tekshiruv natijalari hujjatlashtirilgandan keyin P0-04 yakunlanadi.
+P0-04’ni yakunlash uchun:
+1. Foydalanuvchi yuqoridagi Pages URL’ni telefon yoki kompyuter brauzerida ochadi.
+2. Sahifa ochilsa, TA/FM/PA/MI tanlash, 01–07 navigatsiya, 07 Studio, preview, sahna tanlash, timeline va playback tekshiriladi.
+3. Telefon ekranida layout, tugmalar va timeline kesilmasligi tekshiriladi.
+4. Brauzerda xato ko‘rinsa, skrinshot yoki xato matni yuboriladi; console tekshiruvi imkon bo‘lsa alohida bajariladi.
+5. Faqat real tekshiruv natijalari hujjatlashtirilgandan keyin P0-04 yakunlanadi.
 
-Keyingi ish P0-04 doirasidan tashqariga chiqmaydi.
+Keyingi yagona ish: foydalanuvchi qurilmasida Pages URL’ni ochib, asosiy interfeysning yuklanishini tasdiqlash.
 
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
