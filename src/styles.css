@@ -4,3 +4,58 @@
 @media(max-width:1100px){.left-rail{width:205px;flex-basis:205px}.main-area{padding:23px 20px}.step-tab{gap:4px;font-size:9px}.step-tab-text{font-size:9px}.editor-body{grid-template-columns:150px minmax(240px,1fr) 230px}.preview-stage{width:min(100%,300px)}}
 @media(max-width:800px){.topbar{padding:0 13px;height:58px}.mobile-icon{display:grid}.product-label,.brand-divider{display:none}.project-title{position:static;transform:none;margin-left:auto;margin-right:auto}.project-title input{width:155px;font-size:11px}.save-state{font-size:9px}.top-actions .icon-button,.top-separator,.top-button{display:none}.workspace{min-height:calc(100vh - 58px)}.left-rail{display:none;position:fixed;z-index:30;top:58px;bottom:0;left:0;width:270px;box-shadow:15px 0 45px #0009}.left-rail.mobile-open{display:flex}.main-area{padding:19px 14px 28px}.editor-heading h1{font-size:20px}.step-navigation{overflow-x:auto;grid-template-columns:repeat(7,minmax(92px,1fr));padding:5px}.step-tab{justify-content:flex-start;padding:8px 6px}.step-tab-text{font-size:9px}.setup-card-head{padding:20px}.setup-content{padding:20px;min-height:260px}.setup-footer{padding:13px 17px}.editor-body{grid-template-columns:1fr}.scene-library{display:none}.inspector{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}.inspector-head,.inspector-tip,.inspector-divider{grid-column:1/-1}.preview-column{position:sticky;top:58px;z-index:12;background:#171d27;border-bottom:1px solid var(--line);padding:9px 10px 10px;box-shadow:0 10px 22px #080c13aa}.preview-topline{width:min(100%,390px);margin-bottom:6px}.preview-stage{width:min(48vw,220px);max-height:42vh}.playback-bar{padding:6px 0 4px;gap:7px}.scrub-track{width:min(100%,390px)}.preview-tools .tool-button{padding:5px}.studio-footer{flex-wrap:wrap}.studio-footer>.autosave{display:none}}
 @media(max-width:520px){.brand-name{font-size:16px}.project-title input{width:125px}.save-state{display:none}.avatar{width:27px;height:27px}.editor-heading{align-items:flex-start}.editor-heading h1{font-size:18px}.heading-actions .subtle-button:first-child{font-size:0;padding:8px}.step-tab{flex-direction:column;gap:4px}.step-number{width:19px;height:19px}.step-tab-text{max-width:82px;font-size:8px}.setup-card-head h2{font-size:17px}.setup-card-head p{max-width:235px;line-height:1.5}.setup-content{padding:16px;min-height:250px}.form-grid,.choice-grid{grid-template-columns:1fr}.full{grid-column:auto}.palette-row{grid-template-columns:1fr}.palette-card{grid-template-columns:100px 1fr;align-items:center}.palette-colors{grid-row:span 2;height:43px}.setup-footer{align-items:flex-start;flex-direction:column}.setup-footer .footer-actions{width:100%;justify-content:flex-end}.autosave{font-size:9px}.editor-body{min-height:0}.preview-column{padding:15px 13px}.preview-stage{width:min(48vw,205px);max-height:39vh}.preview-column{padding:8px 9px}.inspector{grid-template-columns:1fr;padding:15px}.inspector-head,.inspector-tip,.inspector-divider{grid-column:auto}.studio-toolbar{padding:0 10px}.toolbar-label{font-size:8px;gap:6px}.toolbar-actions .tool-button span{display:none}.timeline-panel{padding:13px 11px}.timeline-hint{display:none}.studio-footer{padding:12px}.studio-footer .footer-actions{width:100%;justify-content:flex-end}.studio-footer>.secondary-button{font-size:9px}.studio-footer .footer-actions .secondary-button{display:none}}
+
+
+/* Mobile 07 Studio: keep the canvas and timeline together without a sticky preview. */
+@media(max-width:800px){
+  .studio-workspace{display:flex;flex-direction:column}
+  .studio-toolbar{order:0}
+  .editor-body{display:contents}
+  .preview-column{order:1;position:relative;top:auto;z-index:auto;width:100%;padding:12px 12px 10px;background:#171d27;border-bottom:1px solid var(--line);box-shadow:none}
+  .preview-topline,.playback-bar,.scrub-track{width:min(100%,440px)}
+  .preview-stage{width:min(58vw,270px);max-height:none;flex:0 0 auto}
+  .playback-bar{min-height:44px;gap:10px}
+  .play-main{width:40px;height:40px;flex:0 0 40px}
+  .stop-button{min-width:36px;min-height:36px}
+  .preview-tools .tool-button{min-width:34px;min-height:34px}
+  .timeline-panel{order:2;width:100%;padding:13px 12px 12px;background:#141a23}
+  .timeline-head{gap:10px;flex-wrap:wrap}
+  .scene-track{scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:12px}
+  .scene-card{flex-basis:138px;min-height:58px;scroll-snap-align:start}
+  .timeline-scrubber{min-height:44px;gap:9px}
+  .timeline-scrubber input{height:24px;touch-action:pan-x}
+  .inspector{order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px 13px;border-left:0;border-top:1px solid var(--line)}
+  .inspector-head,.inspector-tip,.inspector-divider{grid-column:1/-1}
+  .inspector .field input,.inspector .field textarea{min-height:40px;font-size:12px}
+  .duration-control button{width:36px;height:36px}
+  .studio-footer{order:4;flex-wrap:wrap;gap:10px}
+  .studio-footer .footer-actions{margin-left:auto}
+}
+@media(max-width:520px){
+  .main-area{padding:14px 9px 22px}
+  .studio-workspace{border-radius:11px}
+  .preview-column{padding:10px 9px}
+  .preview-stage{width:min(64vw,245px);max-height:none}
+  .preview-content h2{font-size:clamp(19px,5.8vw,25px);line-height:1.15}
+  .preview-kicker{margin-top:28%;font-size:7px}
+  .preview-content p{font-size:9px}
+  .preview-topline{font-size:9px}
+  .playback-bar{gap:6px}
+  .time-readout{font-size:9px;white-space:nowrap}
+  .preview-tools{gap:0}
+  .preview-tools .tool-button{min-width:30px;padding:4px}
+  .timeline-panel{padding:11px 9px}
+  .timeline-head>div{gap:7px}
+  .timeline-head b{font-size:8px}
+  .timeline-head span{font-size:8px}
+  .scene-card{flex-basis:126px}
+  .timeline-scrubber{padding:6px 8px}
+  .timeline-scrubber span{font-size:7px}
+  .timeline-scrubber b{font-size:8px}
+  .inspector{grid-template-columns:1fr;padding:13px 10px}
+  .inspector-head,.inspector-tip,.inspector-divider{grid-column:auto}
+  .studio-footer{padding:11px 10px}
+  .studio-footer .footer-actions{width:100%;justify-content:flex-end}
+  .studio-footer>.secondary-button{min-height:38px}
+  .studio-footer .footer-actions .secondary-button{display:inline-flex}
+}
