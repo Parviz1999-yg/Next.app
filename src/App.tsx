@@ -181,10 +181,7 @@ function App() {
             </section>
           ) : (
             <section className="studio-workspace">
-              <div className="studio-toolbar">
-                <div className="toolbar-label"><span className="live-dot"/> STUDIO ISH MAYDONI <span className="toolbar-divider"/> <span className="muted">{scenes.length} ta sahna</span></div>
-                
-              </div>
+              <div className="studio-toolbar" aria-hidden="true"></div>
               <div className="editor-body">
                 <aside className="scene-library"><div className="scene-library-head"><span className="eyebrow">SAHNALAR</span><b>{scenes.length}</b></div><div className="scene-library-list">{scenes.map((s,i)=><button key={s.id} className={`library-scene ${sceneIndex===i?"library-scene-active":""}`} onClick={()=>seekScene(i)}><span className="library-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span><b>{s.title}</b><small>{s.duration} soniya</small></span></button>)}</div><button className="library-add" onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={14}/> Sahna qo‘shish</button></aside>
                 <div className="preview-column">
