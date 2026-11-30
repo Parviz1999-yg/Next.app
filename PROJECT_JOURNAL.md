@@ -352,3 +352,9 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 - [!] Build va haqiqiy qurilma sinovi natijasi tasdiqlanmaguncha vazifa qabul qilingan hisoblanmaydi.
 
 **Keyingi yagona ish:** UX-07-17 — build xatolarini tuzatish, deploy’ni tasdiqlash va telefon ekranida panel geometriyasini tekshirish.
+
+
+**UX-07-16 tekshiruv qaydi:**
+- [x] Dastlabki build `46365214981` `MoreHorizontal` ishlatilmagan import sabab muvaffaqiyatsiz bo‘ldi.
+- [x] Import olib tashlandi: [commit e0613ad](https://github.com/Parviz1999-yg/Next.app/commit/e0613ad2d8620a81cbe10cc941866bf1f266ae90).
+- [!] Tuzatilgan build `46365272362` va deploy `46365272370` natijasi hali kutilmoqda.
