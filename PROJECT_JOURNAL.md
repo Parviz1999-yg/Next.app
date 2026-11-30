@@ -339,3 +339,16 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 - [!] Build/deploy va haqiqiy telefonda tekshiruv kutilmoqda.
 
 **Keyingi yagona ish:** UX-07-16 — build/deploy natijasini tekshirish; telefonda preview fixed holatini va sozlamalar scroll’ini tasdiqlash.
+
+
+### UX-07-16 — Mobil 07 Studio: preview va sozlamalarni bir vaqtda ko‘rsatish (2026-11-30)
+- [x] 07 bosqichida mobil ekrandan ortiqcha breadcrumb, studiya sarlavhasi, tavsif, nusxa olish tugmasi va 01–07 navigatsiya yashiriladi.
+- [x] Preview telefon viewport’iga qat’iy fixed qilinadi; sahifa yoki sozlamalar aylantirilganda preview joyidan siljimaydi.
+- [x] Pastki asboblar paneli viewport pastiga fixed qilinadi.
+- [x] Asbob tanlanganda sozlamalar sahifa oxirida qolmaydi: preview osti va pastki asboblar orasida alohida fixed panel sifatida ochiladi.
+- [x] Sozlamalar paneli o‘z ichida scroll qiladi; preview va pastki asboblar paneli joyida qoladi.
+- [x] Bir xil asbob tugmasini qayta bosish yoki yopish tugmasi panelni yopadi; yangi asbob tanlash tegishli sozlamani ochadi.
+- [x] Mobil preview panelidan keraksiz sahna yorlig‘i va yordamchi tugmalar chiqariladi.
+- [!] Build va haqiqiy qurilma sinovi natijasi tasdiqlanmaguncha vazifa qabul qilingan hisoblanmaydi.
+
+**Keyingi yagona ish:** UX-07-17 — build xatolarini tuzatish, deploy’ni tasdiqlash va telefon ekranida panel geometriyasini tekshirish.
