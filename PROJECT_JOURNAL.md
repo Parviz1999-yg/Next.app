@@ -138,6 +138,11 @@ Har bir vazifa uchun:
 - [x] **DONE-05** — 01–07 bosqichlari va umumiy Studio muhiti uchun UX shartnomasi yozildi.
 - [x] **DONE-06** — Amalga oshirish yo‘l xaritasi tuzildi.
 
+### 2026-11-30 — P0-04 muhit auditi
+- [x] **AUDIT-01** — Repository va CI workflow tekshirildi: hozircha build bor, lekin avtomatik preview deploy yo‘q.
+- [x] **AUDIT-02** — Interaktiv brauzer avtomatlashtirish vositasi ushbu ish muhitida mavjud emasligi aniqlandi.
+- [!] **P0-04** — Real brauzer sinovi hali bajarilmadi. Deploy/preview URL va brauzerda tekshirish imkoniyati kerak. Bu vazifa bajarildi deb hisoblanmaydi.
+
 ### 2026-11-29 — Birinchi frontend prototipi
 - [~] **PROTO-01** — Next.app’da React 18 + TypeScript + Vite asosidagi birinchi frontend prototipi yaratildi.
 - [~] **PROTO-02** — TA/FM/PA/MI tanlash va umumiy 01–07 navigatsiya prototipda qo‘shildi.
@@ -230,16 +235,24 @@ Har bir vazifa uchun:
 
 ## 8. Hozirgi navbatdagi yagona ish
 
-**NEXT-01 — Build xatosini aniqlash va tuzatish.**
+**P0-04 — Web ilovani real brauzerda tekshirish.**
 
-Sabab: hozirgi prototipning CI build’i yiqilgan. Build ishonchli bo‘lmaguncha yangi dizayn yoki yangi funksiyalarni ustma-ust qo‘shish xatoni yashirishi mumkin.
+Holat: [ ] bajarilmagan; hozircha muhit to‘sig‘i mavjud.
 
-Tugallanish sharti:
-1. `Build web editor` xatosining aniq sababi aniqlangan;
-2. kod yoki konfiguratsiya tuzatilgan;
-3. GitHub Actions build muvaffaqiyatli tugagan;
-4. natija ushbu jurnalning 6-bo‘limida qayd etilgan;
-5. keyin P0-04 — real brauzer sinoviga o‘tiladi.
+2026-11-30 tekshiruvi:
+- [x] Repository tarkibi va `package.json` tekshirildi: loyiha Vite asosidagi React/TypeScript web ilova.
+- [x] CI workflow tekshirildi: u faqat dependency o‘rnatish va production build bajaradi; preview deploy bosqichi yo‘q.
+- [x] Avvalgi GitHub Actions build muvaffaqiyati qayta tasdiqlandi: [Run 46289976747](https://github.com/Parviz1999-yg/Next.app/actions/runs/46289976747).
+- [!] Ushbu ish muhitida interaktiv brauzer/Playwright/Computer Use vositasi aniqlanmadi; GitHub repository’da ham tayyor preview URL yoki deploy workflow topilmadi. Shu sababli real brauzer, mobil viewport va console tekshiruvi bajarilgan deb belgilab bo‘lmaydi.
+
+P0-04’ni davom ettirish uchun:
+1. Web preview muhiti/URL ta’minlanadi (masalan, loyiha uchun tasdiqlangan hosting preview).
+2. Ilova real brauzerda ochiladi.
+3. TA/FM/PA/MI tanlash, 01–07 navigatsiya, 07 Studio, preview, sahna tanlash, timeline, playback va responsive mobil ko‘rinish tekshiriladi.
+4. Browser console va network xatolari qayd etiladi.
+5. Faqat tekshiruv natijalari hujjatlashtirilgandan keyin P0-04 yakunlanadi.
+
+Keyingi ish P0-04 doirasidan tashqariga chiqmaydi.
 
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
