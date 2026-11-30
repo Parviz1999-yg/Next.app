@@ -424,3 +424,18 @@ Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrir
 **Holat:** [ ] Talablar qayd etildi; audit va implementatsiya boshlanmagan. Oldingi preview o‘lchami o‘zgarishi bu talablarni bajargan deb hisoblanmaydi.
 
 **Keyingi yagona ish:** UX-07-18 / 1-qadam — mavjud kodni audit qilish va haqiqiy element-tahrirlash arxitekturasini aniq belgilash. Hozircha yangi UI tugmalarini qo‘shib, funksional imkoniyat bor deb ko‘rsatmaslik.
+
+
+### UX-07-18 audit — mavjud muharrir va arxitektura (2026-11-30)
+- [x] `src/App.tsx`, `src/styles.css`, `package.json` va `src/` tuzilmasi ko‘rib chiqildi.
+- [x] Mavjud Scene modeli faqat id/title/subtitle/duration ekanligi aniqlandi.
+- [x] Preview matni mustaqil elementlar sifatida saqlanmasligi; canvas selection/drag/resize/rotate yo‘qligi qayd etildi.
+- [x] VIDEO/MATN/EFFEKT timeline yo‘laklari haqiqiy mustaqil track emas, sahna ro‘yxatidan hosil bo‘lgan UI maketi ekani aniqlandi.
+- [x] Element-level effect stack, keyframe, rang/style inspector, 2D/3D background library va real project persistence hali mavjud emasligi qayd etildi.
+- [x] Undo/redo va saqlash UI elementlari haqiqiy history/persistence bilan bog‘lanmaganligi qayd etildi.
+- [x] Batafsil arxitektura va bosqichma-bosqich qabul mezonlari `docs/07-editor-architecture.md` faylida yozildi: [arxitektura hujjati](https://github.com/Parviz1999-yg/Next.app/blob/main/docs/07-editor-architecture.md).
+- [x] Arxitektura hujjati commit: [34ec1bb](https://github.com/Parviz1999-yg/Next.app/commit/34ec1bb52cddb35554070ff84e2cfe2e18199e3d).
+- [!] Hozircha faqat audit va arxitektura hujjati bajarildi; kodga element-tahrirlash funksiyalari qo‘shilmadi.
+- [ ] UX-07-18A — TypeScript project schema, Scene/Track/Clip/Element turlari va eski prototipdan migratsiya.
+
+**Keyingi yagona ish:** UX-07-18A — data model va project state’ni kodda yaratish.
