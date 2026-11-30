@@ -367,4 +367,60 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 - [x] O‘zgarish CSS bilan cheklangan: [commit 1718827](https://github.com/Parviz1999-yg/Next.app/commit/1718827bd6618c532d7e8b6b0df7ed23ae551a8e).
 - [!] Build/deploy va real telefondagi ko‘rinish tekshiruvi hali tasdiqlanishi kerak.
 
-**Keyingi yagona ish:** UX-07-17 build/deploy natijasini tekshirish; boshqa 07 Studio elementlariga tegmaslik.
+**Keyingi yagona ish:** UX-07-18 — 07 Studio’ning to‘liq element-tahrirlash talablarini kod auditi va texnik arxitektura bilan moslashtirish. Foydalanuvchi qabul qilmaguncha 07 yakunlangan hisoblanmaydi.
+
+
+### UX-07-18 — 07 Studio to‘liq element-tahrirlash talablari (2026-11-30)
+Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrirning asosiy funksional imkoniyatlari sifatida qabul qilinadi.
+
+**A. Bloklar va qatlamlar**
+- [ ] Istalgan turdagi element/blokni qo‘shish va o‘chirish.
+- [ ] Blokni tanlash, nusxalash, ko‘chirish, tartibini/qatlam chuqurligini o‘zgartirish.
+- [ ] Har bir blok uchun mustaqil xususiyatlar paneli.
+- [ ] Bloklar timeline’da alohida qatlam/track yoki klip sifatida boshqarilishi.
+
+**B. Vaqt va sahnalar**
+- [ ] Rolikning umumiy davomiyligini erkin belgilash; sun’iy 30 soniyalik limit bo‘lmasligi.
+- [ ] Sahna qo‘shish, o‘chirish, nusxalash, qayta tartiblash va davomiyligini o‘zgartirish.
+- [ ] Har bir elementning timeline’dagi boshlanishi, tugashi, davomiyligi va chiqish/yo‘qolish vaqtini mustaqil belgilash.
+- [ ] Element va sahnalarni timeline bo‘ylab kerakli vaqt nuqtasiga sudrab ko‘chirish; aniq vaqt qiymatini ham kiritish.
+- [ ] Playhead, preview va barcha elementlarning vaqt holati yagona time engine bilan sinxron bo‘lishi.
+
+**C. Erkin joylashtirish va transformatsiya**
+- [ ] Matn va boshqa elementlarni preview ichida barmoq/sichqoncha bilan erkin sudrab joylashtirish.
+- [ ] X/Y koordinata, kenglik/balandlik, masshtab, aylanish, tekislash va qatlam tartibini sozlash.
+- [ ] Element joylashuvi preview o‘lchami o‘zgarganda ham 9:16 kompozitsiya koordinatalarida to‘g‘ri saqlanishi.
+
+**D. Har bir element uchun mustaqil effektlar**
+- [ ] Har bir elementning o‘z effektlar ro‘yxati (effect stack) bo‘lishi.
+- [ ] Kirish, chiqish, davomiy harakat, opacity, transform, blur/soya/yorug‘lik kabi effektlarni mustaqil sozlash.
+- [ ] Effektning turi, kuchi, boshlanishi, davomiyligi va parametrlarini o‘zgartirish.
+- [ ] Bitta elementga berilgan effekt boshqa elementlarga avtomatik ta’sir qilmasligi.
+- [ ] Vaqt bo‘yicha o‘zgaradigan parametrlar uchun keyframe/animatsiya nuqtalarini qo‘llab-quvvatlash.
+
+**E. Fon va vizual kolleksiyalar**
+- [ ] 2D fonlar kolleksiyasini tanlash va sozlash.
+- [ ] 3D fonlar kolleksiyasini tanlash va sozlash.
+- [ ] Fonning turi, rangi, harakati, chuqurligi, intensivligi va qatlamlarini boshqarish.
+- [ ] 2D va 3D qatlamlarni birgalikda ishlatish; 3D qatlam 2D ostida yo‘qolib qolmasligi.
+- [ ] WebGL/3D ishlamagan qurilmada mazmunli 2D fallback bo‘lishi.
+
+**F. Rang va ko‘rinish**
+- [ ] Matn, fon va har bir vizual element uchun mustaqil rang tanlash.
+- [ ] Rang palitrasi bilan birga maxsus HEX/RGB rang kiritish.
+- [ ] Gradient, kontur, soya va shaffoflik kabi ko‘rinish parametrlarini element darajasida boshqarish.
+
+**Qabul mezoni:** yuqoridagi bandlar ishlaydigan real tahrirlash modeli bilan bajarilmaguncha, 07 Studio faqat prototip hisoblanadi. Faqat tugma yoki panelni ko‘rsatish funksiyaning bajarilgani emas. Preview’da o‘zgarish darhol aks etishi, loyiha saqlanganda sozlamalar yo‘qolmasligi va timeline/playback bilan mos ishlashi shart.
+
+**Amalga oshirish tartibi (hali bajarilmagan):**
+1. [ ] Joriy `src/App.tsx`, `src/styles.css` va loyiha tuzilmasini audit qilib, mavjud UI state bilan haqiqiy element modeli orasidagi farqni aniqlash.
+2. [ ] Versiyalangan editor data modelini belgilash: Project → Scenes → Tracks/Layers → Elements → Transform/Style → Effects → Keyframes.
+3. [ ] Canvas selection/manipulation va element CRUD’ni yaratish.
+4. [ ] Ko‘p qatlamli timeline va yagona time engine’ni yaratish.
+5. [ ] Element-level inspector, rang va effekt stack’ni ulash.
+6. [ ] 2D/3D background library va fallback’ni ulash.
+7. [ ] Build, avtomatlashtirilgan testlar va real telefonda qabul sinovini o‘tkazish.
+
+**Holat:** [ ] Talablar qayd etildi; audit va implementatsiya boshlanmagan. Oldingi preview o‘lchami o‘zgarishi bu talablarni bajargan deb hisoblanmaydi.
+
+**Keyingi yagona ish:** UX-07-18 / 1-qadam — mavjud kodni audit qilish va haqiqiy element-tahrirlash arxitekturasini aniq belgilash. Hozircha yangi UI tugmalarini qo‘shib, funksional imkoniyat bor deb ko‘rsatmaslik.
