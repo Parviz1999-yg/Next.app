@@ -353,17 +353,159 @@ export function migrateLegacyProject(input: LegacyProjectInput, now = new Date()
   };
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+const isString = (value: unknown): value is string => typeof value === "string";
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value);
+const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
+const isOneOf = <T extends string>(value: unknown, values: readonly T[]): value is T =>
+  typeof value === "string" && values.includes(value as T);
+const isPrimitiveRecord = (value: unknown): value is Record<string, string | number | boolean | null> =>
+  isRecord(value) && Object.values(value).every(item =>
+    item === null || isString(item) || isBoolean(item) || isFiniteNumber(item)
+  );
+
+function isTransform(value: unknown): value is Transform {
+  if (!isRecord(value) || !isRecord(value.anchor)) return false;
+  return ["x", "y", "width", "height", "rotation", "scaleX", "scaleY", "opacity"].every(key =>
+    isFiniteNumber(value[key])
+  ) && isFiniteNumber(value.anchor.x) && isFiniteNumber(value.anchor.y)
+    && isBoolean(value.visible) && isBoolean(value.locked)
+    && value.width >= 0 && value.height >= 0
+    && value.opacity >= 0 && value.opacity <= 1;
+}
+
+function isStyle(value: unknown): value is ElementStyle {
+  if (!isRecord(value) || !isString(value.fill) || !isString(value.stroke)
+    || !isFiniteNumber(value.strokeWidth) || value.strokeWidth < 0) return false;
+  if (value.gradient !== undefined) {
+    if (!isRecord(value.gradient) || !isFiniteNumber(value.gradient.angle)
+      || !Array.isArray(value.gradient.stops)
+      || !value.gradient.stops.every(stop => isRecord(stop)
+        && isString(stop.color) && isFiniteNumber(stop.position)
+        && stop.position >= 0 && stop.position <= 1)) return false;
+  }
+  if (value.shadow !== undefined && (!isRecord(value.shadow)
+    || !isString(value.shadow.color)
+    || !["blur", "offsetX", "offsetY"].every(key => isFiniteNumber(value.shadow![key])))) return false;
+  if (value.fontFamily !== undefined && !isString(value.fontFamily)) return false;
+  if (value.fontSize !== undefined && (!isFiniteNumber(value.fontSize) || value.fontSize <= 0)) return false;
+  if (value.fontWeight !== undefined && !isFiniteNumber(value.fontWeight)) return false;
+  if (value.textAlign !== undefined && !isOneOf(value.textAlign, ["left", "center", "right"])) return false;
+  if (value.lineHeight !== undefined && !isFiniteNumber(value.lineHeight)) return false;
+  if (value.letterSpacing !== undefined && !isFiniteNumber(value.letterSpacing)) return false;
+  if (value.borderRadius !== undefined && !isFiniteNumber(value.borderRadius)) return false;
+  if (value.material !== undefined && !isOneOf(value.material, ["flat", "glass", "chrome", "liquid-metal"])) return false;
+  return true;
+}
+
+function isKeyframe(value: unknown): value is Keyframe {
+  return isRecord(value) && isString(value.id) && isFiniteNumber(value.timeMs)
+    && value.timeMs >= 0
+    && isOneOf(value.interpolation, ["linear", "hold", "bezier"])
+    && (value.easing === undefined || isOneOf(value.easing, ["linear", "ease-in", "ease-out", "ease-in-out", "step"]))
+    && (value.bezier === undefined || (Array.isArray(value.bezier)
+      && value.bezier.length === 4 && value.bezier.every(isFiniteNumber)));
+}
+
+function isEffect(value: unknown): value is ElementEffect {
+  return isRecord(value) && isString(value.id)
+    && isOneOf(value.type, ["fade", "slide", "scale", "rotate", "blur", "glow", "shadow", "liquid", "parallax", "custom"])
+    && isBoolean(value.enabled)
+    && isOneOf(value.phase, ["in", "out", "loop", "whole"])
+    && isFiniteNumber(value.startMs) && value.startMs >= 0
+    && isFiniteNumber(value.durationMs) && value.durationMs >= 0
+    && isOneOf(value.easing, ["linear", "ease-in", "ease-out", "ease-in-out", "step"])
+    && isFiniteNumber(value.intensity)
+    && isPrimitiveRecord(value.parameters);
+}
+
+function isElement(value: unknown): value is EditorElement {
+  if (!isRecord(value) || !isString(value.id) || !isString(value.name)
+    || !isTransform(value.transform) || !isStyle(value.style)
+    || !Array.isArray(value.effects) || !value.effects.every(isEffect)
+    || !Array.isArray(value.animatedProperties)
+    || !value.animatedProperties.every(property => isRecord(property)
+      && isString(property.path) && Array.isArray(property.keyframes)
+      && property.keyframes.every(isKeyframe))
+    || !isPrimitiveRecord(value.metadata)) return false;
+
+  switch (value.kind) {
+    case "text": return isString(value.content);
+    case "shape": return isOneOf(value.shape, ["rectangle", "ellipse", "line"]);
+    case "image": return isString(value.source) && isOneOf(value.fit, ["cover", "contain", "fill"]);
+    case "video": return isString(value.source) && isBoolean(value.muted);
+    case "background-2d": return isOneOf(value.backgroundType, ["solid", "gradient", "image", "pattern"])
+      && isString(value.motion);
+    case "background-3d": return isString(value.preset) && isString(value.fallbackColor)
+      && isRecord(value.camera)
+      && ["zoom", "depth", "rotationX", "rotationY"].every(key => isFiniteNumber(value.camera![key]));
+    case "logo": return isString(value.brand);
+    default: return false;
+  }
+}
+
+function isClip(value: unknown, sceneDurationMs: number, elementIds: Set<string>): value is Clip {
+  return isRecord(value) && isString(value.id) && isString(value.elementId)
+    && elementIds.has(value.elementId)
+    && isFiniteNumber(value.startMs) && value.startMs >= 0
+    && isFiniteNumber(value.endMs) && value.endMs >= value.startMs
+    && value.endMs <= sceneDurationMs
+    && isFiniteNumber(value.sourceStartMs) && value.sourceStartMs >= 0
+    && isFiniteNumber(value.sourceEndMs) && value.sourceEndMs >= value.sourceStartMs
+    && isBoolean(value.enabled) && isFiniteNumber(value.zIndex);
+}
+
+function isTrack(value: unknown, sceneDurationMs: number): value is Track {
+  if (!isRecord(value) || !isString(value.id) || !isString(value.name)
+    || !isOneOf(value.kind, ["background", "video", "image", "text", "shape", "effect", "audio"])
+    || !isBoolean(value.enabled) || !isBoolean(value.muted) || !isBoolean(value.locked)
+    || !Array.isArray(value.elements) || !value.elements.every(isElement)
+    || !Array.isArray(value.clips)) return false;
+  const elementIds = new Set(value.elements.map(element => (element as EditorElement).id));
+  if (elementIds.size !== value.elements.length) return false;
+  return value.clips.every(clip => isClip(clip, sceneDurationMs, elementIds));
+}
+
+function isScene(value: unknown): value is Scene {
+  return isRecord(value) && isString(value.id) && isString(value.name)
+    && isFiniteNumber(value.durationMs) && value.durationMs > 0
+    && Number.isInteger(value.order)
+    && isString(value.backgroundColor)
+    && Array.isArray(value.tracks) && value.tracks.every(track => isTrack(track, value.durationMs));
+}
+
 export function isEditorProject(value: unknown): value is EditorProject {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<EditorProject>;
-  return project.schemaVersion === EDITOR_SCHEMA_VERSION
-    && typeof project.id === "string"
-    && typeof project.name === "string"
-    && ["TA", "FM", "PA", "MI"].includes(String(project.studioId))
-    && Array.isArray(project.scenes)
-    && typeof project.durationMs === "number"
-    && typeof project.width === "number"
-    && typeof project.height === "number";
+  if (!isRecord(value) || value.schemaVersion !== EDITOR_SCHEMA_VERSION
+    || !isString(value.id) || !isString(value.name)
+    || !isOneOf(value.studioId, ["TA", "FM", "PA", "MI"])
+    || !isString(value.createdAt) || !isString(value.updatedAt)
+    || !isFiniteNumber(value.width) || value.width <= 0
+    || !isFiniteNumber(value.height) || value.height <= 0
+    || !isFiniteNumber(value.fps) || value.fps <= 0
+    || !isFiniteNumber(value.durationMs) || value.durationMs < 0
+    || !Array.isArray(value.scenes) || !value.scenes.every(isScene)
+    || !isRecord(value.settings)
+    || !isString(value.settings.animationProfile)
+    || !isOneOf(value.settings.backgroundMode, ["2d", "3d", "hybrid"])
+    || !isBoolean(value.settings.autoSave)) return false;
+
+  const sceneIds = new Set(value.scenes.map(scene => (scene as Scene).id));
+  if (sceneIds.size !== value.scenes.length) return false;
+  const actualDuration = value.scenes.reduce((total, scene) => total + (scene as Scene).durationMs, 0);
+  if (Math.abs(actualDuration - value.durationMs) > 1) return false;
+
+  const allIds = new Set<string>([value.id]);
+  for (const scene of value.scenes as Scene[]) {
+    for (const track of scene.tracks) {
+      for (const item of [track.id, ...track.clips.map(clip => clip.id), ...track.elements.map(element => element.id)]) {
+        if (allIds.has(item)) return false;
+        allIds.add(item);
+      }
+    }
+  }
+  return true;
 }
 
 export function loadEditorProject(storage?: Pick<Storage, "getItem">): EditorProject | null {
