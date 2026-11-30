@@ -278,6 +278,18 @@ P0-04’ni yakunlash uchun:
 
 Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va telefonda chap sahna paneli, markaziy preview, o‘ng inspector va pastki timeline ishlashini tasdiqlash.
 
+
+### UX-07-11 — Mobil 07 Studio moslashuvi (2026-11-30)
+- [x] Desktop uch ustunli Canva-uslubidagi ish maydoni saqlandi; mobil uchun alohida responsive tartib qo‘shildi.
+- [x] Telefon ekranida preview endi sticky panel sifatida sahnani siqmaydi; 9:16 preview markazda va o‘lchami ekran kengligiga mos.
+- [x] Timeline preview’dan keyin joylashadi; sahna kartalari gorizontal scroll va touch-snap bilan tanlanadi.
+- [x] Play/pause, stop, yordamchi preview tugmalari va playhead uchun sensorli bosish maydoni kattalashtirildi.
+- [x] Inspector mobil ekranda ixcham ikki ustunli, juda tor ekranlarda bir ustunli ko‘rinishga o‘tadi.
+- [x] Mobil CSS commit: [3fc2730](https://github.com/Parviz1999-yg/Next.app/commit/3fc27309afc2768ed0061e9fce994e785d5bacd9).
+- [!] Mobil real qurilma sinovi hali bajarilmadi; build va Pages deploy natijasi tekshirilishi kerak.
+
+**Keyingi yagona ish:** UX-07-12 — mobil responsive o‘zgarishlar build/deploy natijasini tekshirish va telefonda qabul sinovi.
+
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
 1. Avval ushbu jurnalning oxirgi holati o‘qiladi.
