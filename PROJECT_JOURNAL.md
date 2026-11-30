@@ -316,3 +316,14 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 8. Foydalanuvchiga nima bajarilgani, nima bajarilmagani va keyingi qadam aniq aytiladi.
 
 **Bu jurnal — loyiha bo‘yicha yagona amaldagi reja va bajarilgan ishlar reyestri.** Boshqa eski reja bilan ziddiyat bo‘lsa, foydalanuvchining eng so‘nggi qarori va ushbu jurnalning yangilangan yozuvi ustuvor.
+
+
+### UX-07-14 — Mobil 07 Studio preview oynasini mahkamlash (2026-11-30)
+- [x] Preview ustidagi ortiqcha boshqaruv tugmalari (undo/redo, settings, zoom) mobil ko‘rinishdan olib tashlandi; LIVE PREVIEW yorlig‘i ham yashirildi.
+- [x] Preview yuqori paneli ixchamlashtirildi: faqat joriy sahna nomi va 9:16/davomiylik belgisi qoladi.
+- [x] Mobil layout’da editor-body tarkibi flex oqimiga chiqarildi; preview sahifada sticky qatlam sifatida joyida qoladi.
+- [x] Preview balandligi kamaytirildi; playback boshqaruvi ixchamlashtirildi.
+- [x] Pastki Sahna/Matn/Effekt/Vaqt tugmalari sticky holatda; bosilganda mos inspector sozlamalari uning yuqorisida ko‘rinadi.
+- [!] Build va deploy ushbu o‘zgarishlardan keyin tekshiriladi; haqiqiy telefon ekranida yakuniy qabul sinovi hali bajarilmagan.
+
+**Keyingi yagona ish:** UX-07-15 — build/deploy natijasini tekshirish va foydalanuvchi telefonida sticky preview hamda tool panelni qabul qilish.
