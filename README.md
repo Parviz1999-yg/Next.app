@@ -7,7 +7,7 @@ One NEX product, delivered through two clients:
 TA, FM, PA and MI are workspaces inside one consistent editor environment. NEX is not a set of unrelated standalone web pages.
 
 ## Current phase
-**Phase 1 — Shared frontend prototype.** The React + TypeScript + Vite shell builds successfully in GitHub Actions. GitHub Pages deployment is being configured; runtime and device validation remain outstanding.
+**Phase 1 — Shared frontend prototype.** The React + TypeScript + Vite shell builds successfully and is deployed through GitHub Pages. Runtime and device validation remain outstanding. [Open NEX Web preview](https://parviz1999-yg.github.io/Next.app/).
 
 ## Project control
 **[Open the authoritative project journal](PROJECT_JOURNAL.md).**
