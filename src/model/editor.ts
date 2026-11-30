@@ -368,12 +368,16 @@ const isPrimitiveRecord = (value: unknown): value is Record<string, string | num
 
 function isTransform(value: unknown): value is Transform {
   if (!isRecord(value) || !isRecord(value.anchor)) return false;
+  const width = value.width;
+  const height = value.height;
+  const opacity = value.opacity;
   return ["x", "y", "width", "height", "rotation", "scaleX", "scaleY", "opacity"].every(key =>
     isFiniteNumber(value[key])
   ) && isFiniteNumber(value.anchor.x) && isFiniteNumber(value.anchor.y)
     && isBoolean(value.visible) && isBoolean(value.locked)
-    && value.width >= 0 && value.height >= 0
-    && value.opacity >= 0 && value.opacity <= 1;
+    && isFiniteNumber(width) && width >= 0
+    && isFiniteNumber(height) && height >= 0
+    && isFiniteNumber(opacity) && opacity >= 0 && opacity <= 1;
 }
 
 function isStyle(value: unknown): value is ElementStyle {
@@ -388,8 +392,9 @@ function isStyle(value: unknown): value is ElementStyle {
   }
   const shadow = value.shadow;
   if (shadow !== undefined) {
-    if (!isRecord(shadow) || !isString(shadow.color)
-      || !["blur", "offsetX", "offsetY"].every(key => isFiniteNumber(shadow[key]))) return false;
+    if (!isRecord(shadow) || !isString(shadow.color)) return false;
+    const shadowRecord = shadow as Record<string, unknown>;
+    if (!["blur", "offsetX", "offsetY"].every(key => isFiniteNumber(shadowRecord[key]))) return false;
   }
   if (value.fontFamily !== undefined && !isString(value.fontFamily)) return false;
   if (value.fontSize !== undefined && (!isFiniteNumber(value.fontSize) || value.fontSize <= 0)) return false;
@@ -442,9 +447,9 @@ function isElement(value: unknown): value is EditorElement {
       && isString(value.motion);
     case "background-3d": {
       const camera = value.camera;
-      return isString(value.preset) && isString(value.fallbackColor)
-        && isRecord(camera)
-        && ["zoom", "depth", "rotationX", "rotationY"].every(key => isFiniteNumber(camera[key]));
+      if (!isString(value.preset) || !isString(value.fallbackColor) || !isRecord(camera)) return false;
+      const cameraRecord = camera as Record<string, unknown>;
+      return ["zoom", "depth", "rotationX", "rotationY"].every(key => isFiniteNumber(cameraRecord[key]));
     }
     case "logo": return isString(value.brand);
     default: return false;
@@ -474,11 +479,12 @@ function isTrack(value: unknown, sceneDurationMs: number): value is Track {
 }
 
 function isScene(value: unknown): value is Scene {
-  return isRecord(value) && isString(value.id) && isString(value.name)
-    && isFiniteNumber(value.durationMs) && value.durationMs > 0
-    && Number.isInteger(value.order)
-    && isString(value.backgroundColor)
-    && Array.isArray(value.tracks) && value.tracks.every(track => isTrack(track, value.durationMs));
+  if (!isRecord(value) || !isString(value.id) || !isString(value.name)
+    || !isFiniteNumber(value.durationMs) || value.durationMs <= 0
+    || !Number.isInteger(value.order) || !isString(value.backgroundColor)
+    || !Array.isArray(value.tracks)) return false;
+  const durationMs = value.durationMs;
+  return value.tracks.every(track => isTrack(track, durationMs));
 }
 
 export function isEditorProject(value: unknown): value is EditorProject {
