@@ -41,6 +41,8 @@ function App() {
   const [elapsed, setElapsed] = useState(0);
   const [projectName, setProjectName] = useState("Yangi Reels loyihasi");
   const [mobilePanel, setMobilePanel] = useState(false);
+  const [mobileTool, setMobileTool] = useState("scene");
+  const [animationProfile, setAnimationProfile] = useState("Liquid Metal");
   const [notice, setNotice] = useState("Barcha o‘zgarishlar saqlandi");
   const currentStudio = studios.find(s => s.id === studio)!;
   const totalDuration = useMemo(() => scenes.reduce((sum, s) => sum + s.duration, 0), [scenes]);
@@ -210,22 +212,44 @@ function App() {
                   </div>
                   <div className="scrub-track"><span style={{width:`${totalDuration ? currentTime/totalDuration*100 : 0}%`}}/></div>
                 </div>
-                <aside className="inspector">
-                  <div className="inspector-head"><div><span className="eyebrow">XUSUSIYATLAR</span><h3>{activeScene?.title}</h3></div><button className="tiny-icon"><MoreHorizontal size={17}/></button></div>
-                  <label className="field"><span>Sahna nomi</span><input value={activeScene?.title ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,title:e.target.value}:s))}/></label>
-                  <label className="field"><span>Qisqa tavsif</span><textarea rows={3} value={activeScene?.subtitle ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,subtitle:e.target.value}:s))}/></label>
-                  <div className="field"><span>Davomiyligi</span><div className="duration-control"><button onClick={()=>changeDuration(-1)}>−</button><strong>{activeScene?.duration ?? 0} <small>soniya</small></strong><button onClick={()=>changeDuration(1)}>+</button></div></div>
-                  <div className="inspector-divider"/>
-                  <div className="field"><span>Animatsiya profili</span><button className="select-like">Liquid Metal <ChevronDown size={15}/></button></div>
-                  <div className="inspector-tip"><Sparkles size={15}/><span>Vizual harakat sahna mazmuniga moslashtiriladi.</span></div>
+                <aside className={`inspector mobile-tool-${mobileTool}`}>
+                  <div className="inspector-head"><div><span className="eyebrow">TAHRIRLASH</span><h3>{mobileTool === "scene" ? "Sahna" : mobileTool === "text" ? "Matn" : mobileTool === "motion" ? "Animatsiya" : "Vaqt"}</h3></div><button className="tiny-icon" onClick={()=>setMobileTool("scene")}><MoreHorizontal size={17}/></button></div>
+                  <div className="inspector-group" data-tool="scene">
+                    <label className="field"><span>Sahna nomi</span><input value={activeScene?.title ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,title:e.target.value}:s))}/></label>
+                    <div className="field"><span>Davomiyligi</span><div className="duration-control"><button onClick={()=>changeDuration(-1)}>−</button><strong>{activeScene?.duration ?? 0} <small>soniya</small></strong><button onClick={()=>changeDuration(1)}>+</button></div></div>
+                  </div>
+                  <div className="inspector-group" data-tool="text">
+                    <label className="field"><span>Matn / qisqa tavsif</span><textarea rows={3} value={activeScene?.subtitle ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,subtitle:e.target.value}:s))}/></label>
+                    <div className="inline-note">Matn preview’da darhol yangilanadi.</div>
+                  </div>
+                  <div className="inspector-group" data-tool="motion">
+                    <label className="field"><span>Animatsiya profili</span><select value={animationProfile} onChange={e=>setAnimationProfile(e.target.value)}><option>Liquid Metal</option><option>Soft Glass</option><option>Kinematic</option><option>Minimal Fade</option></select></label>
+                    <div className="inspector-tip"><Sparkles size={15}/><span>Tanlangan profil sahna animatsiyasiga qo‘llanadi.</span></div>
+                  </div>
+                  <div className="inspector-group" data-tool="time">
+                    <div className="field"><span>Sahna davomiyligi</span><div className="duration-control"><button onClick={()=>changeDuration(-1)}>−</button><strong>{activeScene?.duration ?? 0} <small>soniya</small></strong><button onClick={()=>changeDuration(1)}>+</button></div></div>
+                    <label className="field"><span>Vaqt bo‘yicha joylashuv</span><input type="range" min="0" max={totalDuration} value={currentTime} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}}/></label>
+                  </div>
                 </aside>
               </div>
               <div className="timeline-panel">
                 <div className="timeline-head"><div><b>VIDEO TIMELINE</b><span>{scenes.length} ta kadr · {formatTime(totalDuration)}</span></div><span className="timeline-hint">Kadrni tanlang yoki playhead’ni suring</span></div>
                 <div className="scene-track">{scenes.map((s,i)=><button key={s.id} className={`scene-card ${sceneIndex===i?"scene-active":""}`} onClick={()=>seekScene(i)}><span className="scene-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span className="scene-meta"><b>{s.title}</b><small>{s.duration}s</small></span></button>)}</div>
+                <div className="mobile-multitrack">
+                  <div className="track-ruler"><span>00:00</span><span>{formatTime(Math.round(totalDuration/2))}</span><span>{formatTime(totalDuration)}</span></div>
+                  {["VIDEO","MATN","EFFEKT"].map((track,trackIndex)=><div className="track-lane" key={track}><b>{track}</b><div className="track-clips">{scenes.map((scene,i)=><button key={scene.id} className={`track-clip track-clip-${trackIndex} ${sceneIndex===i?"selected":""}`} style={{flexGrow:scene.duration,flexBasis:Math.max(42,scene.duration*7)}} onClick={()=>seekScene(i)}><span>{trackIndex===0?scene.title:trackIndex===1?"Matn "+(i+1):"FX "+(i+1)}</span><small>{scene.duration}s</small></button>)}</div></div>)}
+                  <div className="track-playhead" style={{left:`calc(58px + (100% - 58px) * ${totalDuration ? currentTime/totalDuration : 0})`}}/>
+                </div>
                 <div className="timeline-ruler"><span>00:00</span><span>{formatTime(Math.round(totalDuration/2))}</span><span>{formatTime(totalDuration)}</span></div><label className="timeline-scrubber"><span>PLAYHEAD</span><input aria-label="Rolik vaqt chizig‘i" type="range" min="0" max={totalDuration} value={currentTime} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}}/><b>{formatTime(currentTime)}</b></label>
               </div>
-              <div className="studio-footer"><button className="secondary-button" onClick={previousStep}><ArrowLeft size={15}/> Sozlamalarga qaytish</button><span className="autosave"><Check size={14}/> Loyiha saqlandi</span><div className="footer-actions"><button className="secondary-button" onClick={()=>{setPlaying(false);setElapsed(0);setSceneIndex(0);}}>Qayta boshlash</button><button className="primary-button" onClick={()=>setNotice("Yozuv rejimiga tayyorlanmoqda")}>Yozuvga tayyorlash <ArrowRight size={15}/></button></div></div>
+              <nav className="mobile-edit-tools" aria-label="Montaj asboblari">
+                  <button className={mobileTool==="scene"?"active":""} onClick={()=>setMobileTool("scene")}><Film size={18}/><span>Sahna</span></button>
+                  <button className={mobileTool==="text"?"active":""} onClick={()=>setMobileTool("text")}><Clapperboard size={18}/><span>Matn</span></button>
+                  <button className={mobileTool==="motion"?"active":""} onClick={()=>setMobileTool("motion")}><WandSparkles size={18}/><span>Effekt</span></button>
+                  <button className={mobileTool==="time"?"active":""} onClick={()=>setMobileTool("time")}><AudioLines size={18}/><span>Vaqt</span></button>
+                  <button onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={18}/><span>Qo‘shish</span></button>
+                </nav>
+                <div className="studio-footer"><button className="secondary-button" onClick={previousStep}><ArrowLeft size={15}/> Sozlamalarga qaytish</button><span className="autosave"><Check size={14}/> Loyiha saqlandi</span><div className="footer-actions"><button className="secondary-button" onClick={()=>{setPlaying(false);setElapsed(0);setSceneIndex(0);}}>Qayta boshlash</button><button className="primary-button" onClick={()=>setNotice("Yozuv rejimiga tayyorlanmoqda")}>Yozuvga tayyorlash <ArrowRight size={15}/></button></div></div>
             </section>
           )}
         </main>
