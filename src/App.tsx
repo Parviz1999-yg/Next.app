@@ -77,7 +77,7 @@ function App() {
     setStudio(id); setStep(0); setElapsed(0); setPlaying(false); setSceneIndex(0);
     setNotice(`${studios.find(s => s.id === id)?.name} ochildi`);
   };
-  const changeDuration = (delta: number) => setScenes(old => old.map((s, i) => i === sceneIndex ? { ...s, duration: Math.max(1, Math.min(30, s.duration + delta)) } : s));
+  const changeDuration = (delta: number) => setScenes(old => old.map((s, i) => i === sceneIndex ? { ...s, duration: Math.max(1, Math.min(600, s.duration + delta)) } : s));
   const seekScene = (index: number) => {
     setPlaying(false);
     setElapsed(scenes.slice(0, index).reduce((sum, s) => sum + s.duration, 0));
@@ -184,6 +184,7 @@ function App() {
                 
               </div>
               <div className="editor-body">
+                <aside className="scene-library"><div className="scene-library-head"><span className="eyebrow">SAHNALAR</span><b>{scenes.length}</b></div><div className="scene-library-list">{scenes.map((s,i)=><button key={s.id} className={`library-scene ${sceneIndex===i?"library-scene-active":""}`} onClick={()=>seekScene(i)}><span className="library-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span><b>{s.title}</b><small>{s.duration} soniya</small></span></button>)}</div><button className="library-add" onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={14}/> Sahna qo‘shish</button></aside>
                 <div className="preview-column">
                   <div className="preview-topline"><span>JONLI SAHNA · {activeScene?.title}</span><span className="aspect-tag">{activeScene?.duration ?? 0}s · 9:16</span></div>
                   <div className="preview-stage">
@@ -210,7 +211,7 @@ function App() {
                   <div className="scrub-track"><span style={{width:`${totalDuration ? currentTime/totalDuration*100 : 0}%`}}/></div>
                 </div>
                 <aside className="inspector">
-                  <div className="inspector-head"><div><span className="eyebrow">SAHNA SOZLAMALARI</span><h3>{activeScene?.title}</h3></div><button className="tiny-icon"><MoreHorizontal size={17}/></button></div>
+                  <div className="inspector-head"><div><span className="eyebrow">XUSUSIYATLAR</span><h3>{activeScene?.title}</h3></div><button className="tiny-icon"><MoreHorizontal size={17}/></button></div>
                   <label className="field"><span>Sahna nomi</span><input value={activeScene?.title ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,title:e.target.value}:s))}/></label>
                   <label className="field"><span>Qisqa tavsif</span><textarea rows={3} value={activeScene?.subtitle ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,subtitle:e.target.value}:s))}/></label>
                   <div className="field"><span>Davomiyligi</span><div className="duration-control"><button onClick={()=>changeDuration(-1)}>−</button><strong>{activeScene?.duration ?? 0} <small>soniya</small></strong><button onClick={()=>changeDuration(1)}>+</button></div></div>
@@ -220,9 +221,9 @@ function App() {
                 </aside>
               </div>
               <div className="timeline-panel">
-                <div className="timeline-head"><div><b>SAHNALAR</b><span>{scenes.length} ta kadr · {formatTime(totalDuration)}</span></div><button className="add-scene" onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={14}/> Sahna qo‘shish</button></div>
+                <div className="timeline-head"><div><b>VIDEO TIMELINE</b><span>{scenes.length} ta kadr · {formatTime(totalDuration)}</span></div><span className="timeline-hint">Kadrni tanlang yoki playhead’ni suring</span></div>
                 <div className="scene-track">{scenes.map((s,i)=><button key={s.id} className={`scene-card ${sceneIndex===i?"scene-active":""}`} onClick={()=>seekScene(i)}><span className="scene-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span className="scene-meta"><b>{s.title}</b><small>{s.duration}s</small></span></button>)}</div>
-                <div className="timeline-ruler"><span>00:00</span><span>{formatTime(Math.round(totalDuration/2))}</span><span>{formatTime(totalDuration)}</span></div>
+                <div className="timeline-ruler"><span>00:00</span><span>{formatTime(Math.round(totalDuration/2))}</span><span>{formatTime(totalDuration)}</span></div><label className="timeline-scrubber"><span>PLAYHEAD</span><input aria-label="Rolik vaqt chizig‘i" type="range" min="0" max={totalDuration} value={currentTime} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}}/><b>{formatTime(currentTime)}</b></label>
               </div>
               <div className="studio-footer"><button className="secondary-button" onClick={previousStep}><ArrowLeft size={15}/> Sozlamalarga qaytish</button><span className="autosave"><Check size={14}/> Loyiha saqlandi</span><div className="footer-actions"><button className="secondary-button" onClick={()=>{setPlaying(false);setElapsed(0);setSceneIndex(0);}}>Qayta boshlash</button><button className="primary-button" onClick={()=>setNotice("Yozuv rejimiga tayyorlanmoqda")}>Yozuvga tayyorlash <ArrowRight size={15}/></button></div></div>
             </section>
