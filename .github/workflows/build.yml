@@ -18,5 +18,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Test editor project model
+        run: npm run test:model
       - name: Build web editor
         run: npm run build
