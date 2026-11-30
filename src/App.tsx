@@ -201,14 +201,14 @@ function App() {
                       <p>{activeScene?.subtitle}. Mazmunni aniq, ravon va ta’sirchan yetkazish.</p>
                       <div className="preview-footer"><span>FIKR VA IMKONIYAT</span><span>0{sceneIndex+1} / 0{scenes.length}</span></div>
                     </div>
-                    <div className="preview-frame-label">LIVE PREVIEW</div>
+                    
                   </div>
                   <div className="playback-bar">
                     <button className="play-main" onClick={() => { if (currentTime >= totalDuration) setElapsed(0); setPlaying(v => !v); }}>{playing ? <Pause size={17} fill="currentColor"/> : <Play size={17} fill="currentColor"/>}</button>
                     <button className="stop-button" onClick={() => {setPlaying(false);setElapsed(0);}}><Square size={13} fill="currentColor"/></button>
                     <span className="time-readout">{formatTime(currentTime)} <i>/</i> {formatTime(totalDuration)}</span>
                     <div className="playback-spacer"/>
-                    <div className="toolbar-actions preview-tools"><button className="tool-button" title="Ortga qaytarish"><Undo2 size={15}/></button><button className="tool-button" title="Qayta bajarish"><Redo2 size={15}/></button><button className="tool-button" title="Sozlamalar"><Settings2 size={15}/></button><button className="tool-button" title="Kattalashtirish"><Maximize2 size={15}/></button></div>
+                    
                   </div>
                   <div className="scrub-track"><span style={{width:`${totalDuration ? currentTime/totalDuration*100 : 0}%`}}/></div>
                 </div>
