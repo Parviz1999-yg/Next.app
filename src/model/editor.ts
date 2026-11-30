@@ -386,9 +386,11 @@ function isStyle(value: unknown): value is ElementStyle {
         && isString(stop.color) && isFiniteNumber(stop.position)
         && stop.position >= 0 && stop.position <= 1)) return false;
   }
-  if (value.shadow !== undefined && (!isRecord(value.shadow)
-    || !isString(value.shadow.color)
-    || !["blur", "offsetX", "offsetY"].every(key => isFiniteNumber(value.shadow![key])))) return false;
+  const shadow = value.shadow;
+  if (shadow !== undefined) {
+    if (!isRecord(shadow) || !isString(shadow.color)
+      || !["blur", "offsetX", "offsetY"].every(key => isFiniteNumber(shadow[key]))) return false;
+  }
   if (value.fontFamily !== undefined && !isString(value.fontFamily)) return false;
   if (value.fontSize !== undefined && (!isFiniteNumber(value.fontSize) || value.fontSize <= 0)) return false;
   if (value.fontWeight !== undefined && !isFiniteNumber(value.fontWeight)) return false;
@@ -438,9 +440,12 @@ function isElement(value: unknown): value is EditorElement {
     case "video": return isString(value.source) && isBoolean(value.muted);
     case "background-2d": return isOneOf(value.backgroundType, ["solid", "gradient", "image", "pattern"])
       && isString(value.motion);
-    case "background-3d": return isString(value.preset) && isString(value.fallbackColor)
-      && isRecord(value.camera)
-      && ["zoom", "depth", "rotationX", "rotationY"].every(key => isFiniteNumber(value.camera![key]));
+    case "background-3d": {
+      const camera = value.camera;
+      return isString(value.preset) && isString(value.fallbackColor)
+        && isRecord(camera)
+        && ["zoom", "depth", "rotationX", "rotationY"].every(key => isFiniteNumber(camera[key]));
+    }
     case "logo": return isString(value.brand);
     default: return false;
   }
