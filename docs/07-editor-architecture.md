@@ -1,6 +1,6 @@
 # UX-07-18 — 07 Studio element-tahrirlash arxitekturasi
 
-**Holat:** arxitektura loyihasi; implementatsiya hali boshlanmagan.  
+**Holat:** arxitektura tasdiqlangan; UX-07-18A model va lokal draft saqlashning dastlabki implementatsiyasi qo‘shildi. Yakuniy build tekshiruvi kutilmoqda.  
 **Maqsad:** 07 Studio’ni sahna matnini almashtiradigan prototipdan mustaqil elementlar, qatlamlar, vaqt va effektlarni boshqaradigan real video kompozitoriga aylantirish.
 
 ## 1. Mavjud kod auditi
@@ -98,11 +98,11 @@ Ierarxiya:
 ## 4. Amalga oshirish bosqichlari va qabul mezonlari
 
 ### UX-07-18A — Data model va project state
-- [ ] TypeScript turlari va schema versiyasi.
-- [ ] Project/scene/track/clip/element modeli.
-- [ ] Migratsiya: mavjud 6 ta sahnali prototip ma’lumotini yangi modelga aylantirish.
-- [ ] Lokal saqlash va qayta yuklanganda tiklash.
-- **Qabul:** loyiha elementlari JSON modelda saqlanadi va qayta yuklanganda o‘zgarmaydi.
+- [x] TypeScript turlari va schema versiyasi (`src/model/editor.ts`).
+- [x] Project/scene/track/clip/element modeli, transform/style/effect/keyframe turlari.
+- [x] Migratsiya: mavjud 6 ta sahnali prototip ma’lumotini yangi modelga aylantirish va legacy preview state’ga qaytarish adapteri.
+- [~] LokalStorage draft saqlash va qayta yuklanganda tiklash App’ga ulandi; yakuniy build hamda brauzerda round-trip sinovi kutilmoqda.
+- **Qabul:** loyiha elementlari JSON modelda saqlanadi va qayta yuklanganda o‘zgarmaydi. Hozircha build natijasi va real brauzer round-trip sinovi bilan yakuniy tasdiq berilmagan.
 
 ### UX-07-18B — Canvas element CRUD va transform
 - [ ] Matn, shakl va fon elementini qo‘shish/o‘chirish/nusxalash.
@@ -149,4 +149,4 @@ Ierarxiya:
 - Mavjud 07 preview geometriyasi foydalanuvchi ma’qullagan holatda saqlanadi; yangi editor arxitekturasi uni buzmasligi kerak.
 - TA legacy kodi alohida ruxsatsiz o‘zgartirilmaydi.
 
-**Hozirgi navbatdagi yagona ish:** UX-07-18A — ma’lumot modelini TypeScript’da aniqlash va mavjud prototip sahnalarini yangi project state’ga migratsiya qilish.
+**Hozirgi navbatdagi yagona ish:** UX-07-18A tekshiruvini yakunlash; keyin UX-07-18B — canvas element CRUD va transform boshqaruvi.
