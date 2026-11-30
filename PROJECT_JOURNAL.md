@@ -471,3 +471,18 @@ Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrir
 **Tekshiruv xulosasi:** [~] CI build va Pages deploy muvaffaqiyatli. 18A’ning poydevori repoda mavjud, lekin real qurilma round-trip sinovi va nested schema validation bajarilmagani sababli bosqichni to‘liq qabul qilingan deb belgilamaymiz.
 
 **Keyingi yagona ish:** UX-07-18A yakuniy mustahkamlash — nested schema validation va project persistence round-trip testini qo‘shish; undan keyin 18B canvas element CRUD.
+
+### UX-07-18A — Nested validation va persistence testlari (2026-11-30)
+- [x] `isEditorProject()` endi Project → Scene → Track → Clip → Element tuzilmasini chuqur tekshiradi.
+- [x] Transform, style, gradient, shadow, effect, keyframe, metadata, clip vaqt chegaralari va element referenslari validatsiya qilinadi.
+- [x] Takroriy scene/track/clip/element ID’lari va project davomiyligi bilan scene davomiyligi nomuvofiqligi rad etiladi.
+- [x] `saveEditorProject()` noto‘g‘ri modelni localStorage’ga yozishdan oldin rad etadi; avvalgi to‘g‘ri saqlangan nusxa saqlanib qoladi.
+- [x] `scripts/test-editor-model.mjs` qo‘shildi: schema, nested invalid data, save/load round-trip, invalid save va orphan clip holatlari sinovdan o‘tadi.
+- [x] `npm run test:model` buyrug‘i qo‘shildi va GitHub Actions build workflow’iga ulandi.
+- [!] Yangi test va build workflow natijasi GitHub Actions’da tekshirilmoqda; CI yakunlanmaguncha bu qism qabul qilinmaydi.
+- [!] Real Android/browser refresh round-trip sinovi hali foydalanuvchi qurilmasida bajarilishi kerak.
+- [!] App hanuz legacy Scene state bilan ishlaydi; to‘liq EditorProject UI state’ga o‘tish keyingi alohida bosqich bo‘lib qoladi.
+
+**Holat:** [~] Nested validator, invalid-save himoyasi va avtomatlashtirilgan round-trip testlari kodga qo‘shildi. CI natijasi kutilmoqda.
+
+**Keyingi yagona ish:** GitHub Actions test/build/deploy natijalarini tekshirish; xato chiqsa tuzatish. 18A qabulidan keyingina 18B canvas element CRUD boshlanadi.
