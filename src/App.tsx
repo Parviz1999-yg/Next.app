@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { loadEditorProject, migrateLegacyProject, projectToLegacyScenes, saveEditorProject, type LegacyScene } from "./model/editor";
 import {
   ArrowLeft, ArrowRight, AudioLines, Check, CircleHelp,
   Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
@@ -7,7 +8,7 @@ import {
 } from "lucide-react";
 
 type StudioId = "TA" | "FM" | "PA" | "MI";
-type Scene = { id: number; title: string; subtitle: string; duration: number };
+type Scene = LegacyScene;
 const studios: { id: StudioId; name: string; description: string; short: string }[] = [
   { id: "TA", name: "Tavsiya akkaunt", description: "Tavsiya etiladigan profil va akkauntlar", short: "Akkaunt" },
   { id: "FM", name: "Foydali manba", description: "Sayt, kanal, kitob va foydali resurslar", short: "Manba" },
@@ -33,21 +34,33 @@ const initialScenes: Scene[] = [
 ];
 
 function App() {
-  const [studio, setStudio] = useState<StudioId>("TA");
+  const [restoredProject] = useState(() => loadEditorProject());
+  const [studio, setStudio] = useState<StudioId>(restoredProject?.studioId ?? "TA");
   const [step, setStep] = useState(0);
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [scenes, setScenes] = useState(initialScenes);
+  const [scenes, setScenes] = useState<Scene[]>(() => restoredProject ? projectToLegacyScenes(restoredProject) : initialScenes);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const [projectName, setProjectName] = useState("Yangi Reels loyihasi");
+  const [projectName, setProjectName] = useState(restoredProject?.name ?? "Yangi Reels loyihasi");
   const [mobilePanel, setMobilePanel] = useState(false);
   const [mobileTool, setMobileTool] = useState("");
-  const [animationProfile, setAnimationProfile] = useState("Liquid Metal");
-  const [notice, setNotice] = useState("Barcha o‘zgarishlar saqlandi");
+  const [animationProfile, setAnimationProfile] = useState(restoredProject?.settings.animationProfile ?? "Liquid Metal");
+  const [notice, setNotice] = useState("Lokal avtomatik saqlash faol");
   const currentStudio = studios.find(s => s.id === studio)!;
   const totalDuration = useMemo(() => scenes.reduce((sum, s) => sum + s.duration, 0), [scenes]);
   const activeScene = scenes[sceneIndex];
   const currentTime = Math.min(elapsed, totalDuration);
+
+  useEffect(() => {
+    try {
+      const migrated = migrateLegacyProject({ name: projectName, studioId: studio, scenes, animationProfile });
+      const project = restoredProject ? { ...migrated, id: restoredProject.id, createdAt: restoredProject.createdAt } : migrated;
+      saveEditorProject(project);
+      setNotice("Loyiha qurilmada saqlandi");
+    } catch {
+      setNotice("Saqlash imkonsiz — brauzer xotirasini tekshiring");
+    }
+  }, [scenes, projectName, studio, animationProfile, restoredProject]);
 
   useEffect(() => {
     if (!playing) return;
