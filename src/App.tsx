@@ -181,11 +181,11 @@ function App() {
             <section className="studio-workspace">
               <div className="studio-toolbar">
                 <div className="toolbar-label"><span className="live-dot"/> STUDIO ISH MAYDONI <span className="toolbar-divider"/> <span className="muted">{scenes.length} ta sahna</span></div>
-                <div className="toolbar-actions"><button className="tool-button"><Undo2 size={15}/></button><button className="tool-button"><Redo2 size={15}/></button><button className="tool-button"><Settings2 size={15}/><span>Sozlamalar</span></button><button className="tool-button"><Maximize2 size={15}/></button></div>
+                
               </div>
               <div className="editor-body">
                 <div className="preview-column">
-                  <div className="preview-topline"><span>OLDINDAN KO‘RISH</span><span className="aspect-tag">9:16</span></div>
+                  <div className="preview-topline"><span>JONLI SAHNA · {activeScene?.title}</span><span className="aspect-tag">{activeScene?.duration ?? 0}s · 9:16</span></div>
                   <div className="preview-stage">
                     <div className="preview-glow"/>
                     <div className="preview-orb orb-one"/><div className="preview-orb orb-two"/>
@@ -205,7 +205,7 @@ function App() {
                     <button className="stop-button" onClick={() => {setPlaying(false);setElapsed(0);}}><Square size={13} fill="currentColor"/></button>
                     <span className="time-readout">{formatTime(currentTime)} <i>/</i> {formatTime(totalDuration)}</span>
                     <div className="playback-spacer"/>
-                    <button className="tool-button"><Maximize2 size={15}/></button>
+                    <div className="toolbar-actions preview-tools"><button className="tool-button" title="Ortga qaytarish"><Undo2 size={15}/></button><button className="tool-button" title="Qayta bajarish"><Redo2 size={15}/></button><button className="tool-button" title="Sozlamalar"><Settings2 size={15}/></button><button className="tool-button" title="Kattalashtirish"><Maximize2 size={15}/></button></div>
                   </div>
                   <div className="scrub-track"><span style={{width:`${totalDuration ? currentTime/totalDuration*100 : 0}%`}}/></div>
                 </div>
