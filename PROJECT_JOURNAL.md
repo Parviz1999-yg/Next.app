@@ -456,3 +456,18 @@ Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrir
 **Holat:** [~] Ma’lumot modeli, migratsiya va localStorage integratsiyasi kodga kiritildi. App integratsiyasi build’i va real brauzer sinovi hali yakunlanmagan; shu sababli 18A to‘liq qabul qilinmadi.
 
 **Keyingi yagona ish:** App integratsiyasi build run’ini tekshirish va xato bo‘lsa tuzatish.
+
+
+### UX-07-18A — Build va deploy tekshiruvi (2026-11-30)
+- [x] Yakuniy kod commit’i: [4a1a180](https://github.com/Parviz1999-yg/Next.app/commit/4a1a18082394b3df2ecb007e619305f26b5ebd7c).
+- [x] GitHub Actions build: [46387261933 — success](https://github.com/Parviz1999-yg/Next.app/actions/runs/46387261933).
+- [x] GitHub Pages deploy: [46387261793 — success](https://github.com/Parviz1999-yg/Next.app/actions/runs/46387261793).
+- [x] O‘zgarishlar diff’i tekshirildi: `src/styles.css` o‘zgarmagan; preview geometriyasiga tegilmagan.
+- [x] Saqlash tugmasi handler’i qayta tekshirildi va haqiqiy `saveEditorProject(...)` chaqirig‘iga ulandi.
+- [!] Real brauzer/Android qurilmada sahifani ochib, refresh’dan keyingi saqlash-tiklash round-trip sinovi bu muhitda bajarilmadi.
+- [!] `isEditorProject` hozircha yuqori darajadagi maydonlarni tekshiradi; ichki scenes/tracks/clips/elements uchun chuqur runtime validatsiya hali yo‘q.
+- [!] Hozirgi App hali legacy Scene state bilan ishlaydi; shu sababli yangi to‘liq Element/Effect/Keyframe modelining barcha maydonlari UI orqali tahrirlanmaydi va saqlash oqimiga ulanmagan. Bu 18B va undan keyingi bosqichlarda App’ni native EditorProject state’ga o‘tkazish zarurligini bildiradi.
+
+**Tekshiruv xulosasi:** [~] CI build va Pages deploy muvaffaqiyatli. 18A’ning poydevori repoda mavjud, lekin real qurilma round-trip sinovi va nested schema validation bajarilmagani sababli bosqichni to‘liq qabul qilingan deb belgilamaymiz.
+
+**Keyingi yagona ish:** UX-07-18A yakuniy mustahkamlash — nested schema validation va project persistence round-trip testini qo‘shish; undan keyin 18B canvas element CRUD.
