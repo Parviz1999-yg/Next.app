@@ -479,10 +479,13 @@ Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrir
 - [x] `saveEditorProject()` noto‘g‘ri modelni localStorage’ga yozishdan oldin rad etadi; avvalgi to‘g‘ri saqlangan nusxa saqlanib qoladi.
 - [x] `scripts/test-editor-model.mjs` qo‘shildi: schema, nested invalid data, save/load round-trip, invalid save va orphan clip holatlari sinovdan o‘tadi.
 - [x] `npm run test:model` buyrug‘i qo‘shildi va GitHub Actions build workflow’iga ulandi.
-- [!] Yangi test va build workflow natijasi GitHub Actions’da tekshirilmoqda; CI yakunlanmaguncha bu qism qabul qilinmaydi.
+- [x] Dastlabki build urinishida TypeScript strict-mode xatolari aniqlandi va tuzatildi; testlar xatolardan qat’i nazar muvaffaqiyatli ishlagani alohida tasdiqlandi.
+- [x] Model testlari: [GitHub Actions run 46428319067 — success](https://github.com/Parviz1999-yg/Next.app/actions/runs/46428319067).
+- [x] TypeScript + Vite build: run 46428319067 ichida success.
+- [x] GitHub Pages deploy: [run 46428319034 — success](https://github.com/Parviz1999-yg/Next.app/actions/runs/46428319034).
 - [!] Real Android/browser refresh round-trip sinovi hali foydalanuvchi qurilmasida bajarilishi kerak.
 - [!] App hanuz legacy Scene state bilan ishlaydi; to‘liq EditorProject UI state’ga o‘tish keyingi alohida bosqich bo‘lib qoladi.
 
-**Holat:** [~] Nested validator, invalid-save himoyasi va avtomatlashtirilgan round-trip testlari kodga qo‘shildi. CI natijasi kutilmoqda.
+**Holat:** [~] Nested validator, invalid-save himoyasi va avtomatlashtirilgan round-trip testlari qo‘shildi; model testlari, TypeScript build va GitHub Pages deploy muvaffaqiyatli. Real qurilma sinovi va App’ni native EditorProject state’ga o‘tkazish hali qolgan.
 
 **Keyingi yagona ish:** GitHub Actions test/build/deploy natijalarini tekshirish; xato chiqsa tuzatish. 18A qabulidan keyingina 18B canvas element CRUD boshlanadi.
