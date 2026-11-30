@@ -290,6 +290,20 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 
 **Keyingi yagona ish:** UX-07-12 — mobil responsive o‘zgarishlar build/deploy natijasini tekshirish va telefonda qabul sinovi.
 
+
+### UX-07-12 — Mobil video-editor UX qayta loyihalandi (2026-11-30)
+- [x] Oldingi responsive yechim foydalanuvchi talabiga javob bermagani qayd etildi; mobilni desktop’ning kichraytirilgan ko‘rinishi sifatida davom ettirish bekor qilindi.
+- [x] Mobil 07-Studio uchun alohida montaj kompozitsiyasi yaratildi: ixcham preview, playback boshqaruvi, pastki ko‘p qatlamli timeline, sensorli asboblar paneli.
+- [x] Timeline’da VIDEO, MATN va EFFEKT qatlamlari, sahna kliplari va playhead ko‘rsatiladi; klip tanlash sahnaga o‘tadi.
+- [x] Pastki asboblar: Sahna, Matn, Effekt, Vaqt va Qo‘shish. Tanlangan asbobga mos inspector maydoni ochiladi.
+- [x] Matn tavsifi o‘zgartirilganda preview mazmuni yangilanadi; sahna davomiyligi +/- orqali boshqariladi; animatsiya profili tanlanadi.
+- [x] React interfeys commitlari: [a9e348b](https://github.com/Parviz1999-yg/Next.app/commit/a9e348b4da18a5a5243e1c3c0c92d245f2cfd848), [1726b1f](https://github.com/Parviz1999-yg/Next.app/commit/1726b1f24bd37dfe82203a4a863ad2fe27a3b6c4).
+- [x] Mobil montaj CSS commit: [3f201ee](https://github.com/Parviz1999-yg/Next.app/commit/3f201ee555c8f8520a927bbfc0e4db90c18565d5).
+- [!] Timeline qatlamlari hozircha sahna bloklari asosidagi UI prototipi; alohida mustaqil audio/video track media pipeline mavjud deb hisoblanmaydi.
+- [!] Build/deploy va haqiqiy telefondagi qabul sinovi hali kutilmoqda.
+
+**Keyingi yagona ish:** UX-07-13 — yangi mobil muharrir build’ini tekshirish, xatolarni tuzatish va deploy holatini tasdiqlash.
+
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
 1. Avval ushbu jurnalning oxirgi holati o‘qiladi.
