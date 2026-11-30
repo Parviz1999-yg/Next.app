@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft, ArrowRight, AudioLines, Check, ChevronDown, CircleHelp,
+  ArrowLeft, ArrowRight, AudioLines, Check, CircleHelp,
   Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
   Layers3, LayoutGrid, Maximize2, Menu, MoreHorizontal, Pause, Play,
   Plus, Redo2, Save, Settings2, Sparkles, Square, Undo2, WandSparkles
