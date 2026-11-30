@@ -439,3 +439,20 @@ Foydalanuvchining yangi majburiy talablari. Bular oddiy UI bezagi emas, muharrir
 - [ ] UX-07-18A — TypeScript project schema, Scene/Track/Clip/Element turlari va eski prototipdan migratsiya.
 
 **Keyingi yagona ish:** UX-07-18A — data model va project state’ni kodda yaratish.
+
+### UX-07-18A — Versiyalangan editor modeli va draft persistence (2026-11-30)
+- [x] `src/model/editor.ts` yaratildi: Project, Scene, Track, Clip, Element, Transform, Style, Effect va Keyframe TypeScript turlari.
+- [x] `schemaVersion: 1`, 9:16 canvas o‘lchami, FPS va millisekund asosidagi vaqt modeli kiritildi.
+- [x] Mavjud 6 sahnali prototipni Background + Text track/clip/element modeliga aylantiruvchi migratsiya funksiyasi yozildi.
+- [x] Yangi modeldan eski preview state’ga qaytish adapteri qo‘shildi; shu sababli joriy preview geometriyasi va UI joylashuvi o‘zgartirilmadi.
+- [x] App ishga tushganda saqlangan project draft’ni tiklaydi; sahna, loyiha nomi, studiya yoki animatsiya profili o‘zgarganda versiyalangan JSON modelni browser localStorage’ga avtomatik yozadi.
+- [x] Saqlash holati endi muvaffaqiyatli localStorage yozuvidan keyin “Loyiha qurilmada saqlandi” deb ko‘rsatiladi; xatolik bo‘lsa alohida xabar beradi.
+- [x] Model faylining alohida build run’i muvaffaqiyatli: [46387023722](https://github.com/Parviz1999-yg/Next.app/actions/runs/46387023722).
+- [!] App integratsiyasi commit’i [74cc499](https://github.com/Parviz1999-yg/Next.app/commit/74cc49971b8549562ffd0aed527ad63e74a69a36) uchun build run [46387075455](https://github.com/Parviz1999-yg/Next.app/actions/runs/46387075455) hozircha navbatda; yakuniy natija tekshirilishi kerak.
+- [ ] Brauzerda sahifani yangilab, loyiha nomi/sahna tahriri saqlanib qolishini real tekshirish.
+- [ ] Model JSON’ining round-trip va schema invalid holatlari uchun avtomatlashtirilgan test qo‘shish.
+- [ ] UX-07-18A qabulidan keyingina UX-07-18B canvas element CRUD bosqichiga o‘tish.
+
+**Holat:** [~] Ma’lumot modeli, migratsiya va localStorage integratsiyasi kodga kiritildi. App integratsiyasi build’i va real brauzer sinovi hali yakunlanmagan; shu sababli 18A to‘liq qabul qilinmadi.
+
+**Keyingi yagona ish:** App integratsiyasi build run’ini tekshirish va xato bo‘lsa tuzatish.
