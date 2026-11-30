@@ -135,3 +135,47 @@
   .mobile-edit-tools{padding-top:6px}
   .studio-footer{padding:10px}
 }
+
+
+/* UX-07-14: pinned mobile canvas, compact preview chrome, contextual tool settings. */
+@media(max-width:800px){
+  .studio-workspace{display:flex;flex-direction:column;overflow:visible}
+  .studio-toolbar{height:30px;min-height:30px;padding:0 10px}
+  .editor-body{display:contents}
+  .scene-library{display:none}
+  .preview-column{
+    order:1;position:sticky;top:58px;z-index:24;
+    width:100%;padding:6px 9px 7px;
+    background:#0d131dF5;border:0;border-bottom:1px solid #344154;
+    box-shadow:0 8px 20px #05080dcc;backdrop-filter:blur(16px);
+  }
+  .preview-topline{width:100%;margin:0 auto 5px;min-height:18px;font-size:9px}
+  .preview-stage{height:min(24dvh,210px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:6px}
+  .preview-content{padding:6% 7%}
+  .preview-content h2{font-size:clamp(16px,4.5vw,21px);margin:8px 0 10px}
+  .preview-kicker{margin-top:20%;font-size:7px}
+  .preview-content p{font-size:8px;margin:8px 0}
+  .preview-footer{font-size:6px}
+  .preview-frame-label{display:none}
+  .playback-bar{width:100%;min-height:34px;padding:4px 0 2px;gap:8px}
+  .play-main{width:29px;height:29px;flex:0 0 29px}
+  .stop-button{min-width:28px;min-height:28px;padding:4px}
+  .preview-tools{display:none}
+  .time-readout{font-size:9px}
+  .scrub-track{width:100%;height:2px}
+  .timeline-panel{order:2}
+  .inspector{order:3;min-height:160px;scroll-margin-top:calc(58px + 250px)}
+  .mobile-edit-tools{order:4;position:sticky;bottom:0;z-index:30}
+  .studio-footer{order:5}
+}
+@media(max-width:520px){
+  .preview-column{top:58px;padding:5px 8px 6px}
+  .preview-stage{height:min(23dvh,190px);width:auto;max-width:100%}
+  .preview-topline{font-size:8px;margin-bottom:4px}
+  .playback-bar{min-height:31px}
+  .play-main{width:27px;height:27px;flex-basis:27px}
+  .inspector{padding:12px 10px 14px}
+  .inspector-head{margin-bottom:9px}
+  .mobile-edit-tools{padding:5px 5px max(7px,env(safe-area-inset-bottom))}
+  .mobile-edit-tools button{min-height:44px}
+}
