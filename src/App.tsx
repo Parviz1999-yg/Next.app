@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, ArrowRight, AudioLines, Check, CircleHelp,
   Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
-  Layers3, LayoutGrid, Maximize2, Menu, MoreHorizontal, Pause, Play,
-  Plus, Redo2, Save, Settings2, Sparkles, Square, Undo2, WandSparkles
+  Layers3, LayoutGrid, Menu, MoreHorizontal, Pause, Play,
+  Plus, Redo2, Save, Sparkles, Square, Undo2, WandSparkles, X
 } from "lucide-react";
 
 type StudioId = "TA" | "FM" | "PA" | "MI";
@@ -41,7 +41,7 @@ function App() {
   const [elapsed, setElapsed] = useState(0);
   const [projectName, setProjectName] = useState("Yangi Reels loyihasi");
   const [mobilePanel, setMobilePanel] = useState(false);
-  const [mobileTool, setMobileTool] = useState("scene");
+  const [mobileTool, setMobileTool] = useState("");
   const [animationProfile, setAnimationProfile] = useState("Liquid Metal");
   const [notice, setNotice] = useState("Barcha o‘zgarishlar saqlandi");
   const currentStudio = studios.find(s => s.id === studio)!;
@@ -133,7 +133,7 @@ function App() {
           </div>
         </aside>
 
-        <main className="main-area">
+        <main className={`main-area ${step === 6 ? "studio-mode" : ""}`}>
           <div className="editor-heading">
             <div className="heading-left">
               <div className="breadcrumb">NEX <span>/</span> STUDIYALAR <span>/</span> <b>{studio}</b></div>
@@ -183,7 +183,7 @@ function App() {
             <section className="studio-workspace">
               <div className="studio-toolbar" aria-hidden="true"></div>
               <div className="editor-body">
-                <aside className="scene-library"><div className="scene-library-head"><span className="eyebrow">SAHNALAR</span><b>{scenes.length}</b></div><div className="scene-library-list">{scenes.map((s,i)=><button key={s.id} className={`library-scene ${sceneIndex===i?"library-scene-active":""}`} onClick={()=>seekScene(i)}><span className="library-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span><b>{s.title}</b><small>{s.duration} soniya</small></span></button>)}</div><button className="library-add" onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={14}/> Sahna qo‘shish</button></aside>
+                <aside className="scene-library"><div className="scene-library-head"><span className="eyebrow">SAHNALAR</span><b>{scenes.length}</b></div><div className="scene-library-list">{scenes.map((s,i)=><button key={s.id} className={`library-scene ${sceneIndex===i?"library-scene-active":""}`} onClick={()=>seekScene(i)}><span className="library-thumb"><span className="thumb-shape"/><small>{String(i+1).padStart(2,"0")}</small></span><span><b>{s.title}</b><small>{s.duration} soniya</small></span></button>)}</div><button className="library-add" onClick={()=>{setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}]);setMobileTool("scene");}}><Plus size={14}/> Sahna qo‘shish</button></aside>
                 <div className="preview-column">
                   <div className="preview-topline"><span>JONLI SAHNA · {activeScene?.title}</span><span className="aspect-tag">{activeScene?.duration ?? 0}s · 9:16</span></div>
                   <div className="preview-stage">
@@ -209,8 +209,8 @@ function App() {
                   </div>
                   <div className="scrub-track"><span style={{width:`${totalDuration ? currentTime/totalDuration*100 : 0}%`}}/></div>
                 </div>
-                <aside className={`inspector mobile-tool-${mobileTool}`}>
-                  <div className="inspector-head"><div><span className="eyebrow">TAHRIRLASH</span><h3>{mobileTool === "scene" ? "Sahna" : mobileTool === "text" ? "Matn" : mobileTool === "motion" ? "Animatsiya" : "Vaqt"}</h3></div><button className="tiny-icon" onClick={()=>setMobileTool("scene")}><MoreHorizontal size={17}/></button></div>
+                <aside className={`inspector mobile-tool-${mobileTool} ${mobileTool ? "panel-open" : ""}`}>
+                  <div className="inspector-head"><div><span className="eyebrow">TAHRIRLASH</span><h3>{mobileTool === "scene" ? "Sahna" : mobileTool === "text" ? "Matn" : mobileTool === "motion" ? "Animatsiya" : "Vaqt"}</h3></div><button className="tiny-icon panel-close" aria-label="Sozlamalarni yopish" onClick={()=>setMobileTool("")}><X size={17}/></button></div>
                   <div className="inspector-group" data-tool="scene">
                     <label className="field"><span>Sahna nomi</span><input value={activeScene?.title ?? ""} onChange={e=>setScenes(old=>old.map((s,i)=>i===sceneIndex?{...s,title:e.target.value}:s))}/></label>
                     <div className="field"><span>Davomiyligi</span><div className="duration-control"><button onClick={()=>changeDuration(-1)}>−</button><strong>{activeScene?.duration ?? 0} <small>soniya</small></strong><button onClick={()=>changeDuration(1)}>+</button></div></div>
@@ -240,10 +240,10 @@ function App() {
                 <div className="timeline-ruler"><span>00:00</span><span>{formatTime(Math.round(totalDuration/2))}</span><span>{formatTime(totalDuration)}</span></div><label className="timeline-scrubber"><span>PLAYHEAD</span><input aria-label="Rolik vaqt chizig‘i" type="range" min="0" max={totalDuration} value={currentTime} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}}/><b>{formatTime(currentTime)}</b></label>
               </div>
               <nav className="mobile-edit-tools" aria-label="Montaj asboblari">
-                  <button className={mobileTool==="scene"?"active":""} onClick={()=>setMobileTool("scene")}><Film size={18}/><span>Sahna</span></button>
-                  <button className={mobileTool==="text"?"active":""} onClick={()=>setMobileTool("text")}><Clapperboard size={18}/><span>Matn</span></button>
-                  <button className={mobileTool==="motion"?"active":""} onClick={()=>setMobileTool("motion")}><WandSparkles size={18}/><span>Effekt</span></button>
-                  <button className={mobileTool==="time"?"active":""} onClick={()=>setMobileTool("time")}><AudioLines size={18}/><span>Vaqt</span></button>
+                  <button className={mobileTool==="scene"?"active":""} onClick={()=>setMobileTool(v=>v==="scene"?"":"scene")}><Film size={18}/><span>Sahna</span></button>
+                  <button className={mobileTool==="text"?"active":""} onClick={()=>setMobileTool(v=>v==="text"?"":"text")}><Clapperboard size={18}/><span>Matn</span></button>
+                  <button className={mobileTool==="motion"?"active":""} onClick={()=>setMobileTool(v=>v==="motion"?"":"motion")}><WandSparkles size={18}/><span>Effekt</span></button>
+                  <button className={mobileTool==="time"?"active":""} onClick={()=>setMobileTool(v=>v==="time"?"":"time")}><AudioLines size={18}/><span>Vaqt</span></button>
                   <button onClick={()=>setScenes(old=>[...old,{id:Date.now(),title:"Yangi sahna",subtitle:"Yangi mazmun",duration:5}])}><Plus size={18}/><span>Qo‘shish</span></button>
                 </nav>
                 <div className="studio-footer"><button className="secondary-button" onClick={previousStep}><ArrowLeft size={15}/> Sozlamalarga qaytish</button><span className="autosave"><Check size={14}/> Loyiha saqlandi</span><div className="footer-actions"><button className="secondary-button" onClick={()=>{setPlaying(false);setElapsed(0);setSceneIndex(0);}}>Qayta boshlash</button><button className="primary-button" onClick={()=>setNotice("Yozuv rejimiga tayyorlanmoqda")}>Yozuvga tayyorlash <ArrowRight size={15}/></button></div></div>
