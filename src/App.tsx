@@ -119,7 +119,7 @@ function App() {
           <button className="icon-button" title="Ortga qaytarish"><Undo2 size={17}/></button>
           <button className="icon-button" title="Qayta bajarish"><Redo2 size={17}/></button>
           <span className="top-separator"/>
-          <button className="top-button" onClick={() => setNotice("Loyiha saqlash navbatiga qo‘yildi")}><Save size={15}/> Saqlash</button>
+          <button className="top-button" onClick={() => { try { saveEditorProject(migrateLegacyProject({ name: projectName, studioId: studio, scenes, animationProfile })); setNotice("Loyiha qurilmada saqlandi"); } catch { setNotice("Saqlash imkonsiz — brauzer xotirasini tekshiring"); } }}><Save size={15}/> Saqlash</button>
           <button className="avatar">P</button>
         </div>
       </header>
