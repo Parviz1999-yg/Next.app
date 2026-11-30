@@ -145,6 +145,14 @@ Har bir vazifa uchun:
 - [x] **PAGES-04** — Deploy run `46361290524` muvaffaqiyatli tugadi; barcha deployment bosqichlari success.
 - [!] **P0-04** — Hosting deploy qilingan, lekin real brauzer/mobile viewport/console sinovi hali ochiq.
 
+### 2026-11-30 — 07 Studio Canva-uslubidagi editor qayta tuzilishi
+- [x] **UX-07-05** — Foydalanuvchi oldingi joylashuvni qabul qilmadi; talab Canva video muharririga o‘xshash to‘liq montaj ish maydoni sifatida aniqlashtirildi.
+- [~] **UX-07-06** — Desktop editor uch ustunli tuzilishga o‘tkazildi: chapda sahna navigatori, markazda doimiy 9:16 preview va playback, o‘ngda tanlangan sahna xususiyatlari.
+- [~] **UX-07-07** — Pastki panel “VIDEO TIMELINE” sifatida ajratildi; sahna kartalari va umumiy playhead range boshqaruvi qo‘shildi. Vaqtni surish playback’ni to‘xtatib, tanlangan vaqtga o‘tadi.
+- [~] **UX-07-08** — Sahna davomiyligi boshqaruvidagi 30 soniyalik sun’iy yuqori chegara olib tashlandi; yuqori chegara 600 soniyaga kengaytirildi.
+- [~] **UX-07-09** — O‘zgarishlar: [App.tsx](https://github.com/Parviz1999-yg/Next.app/commit/c632c99b84879f088d3d3da83b307941d40533f5), [styles.css](https://github.com/Parviz1999-yg/Next.app/commit/fa465389425acb5dfefd2b6611dd7cf497ef8461).
+- [ ] **UX-07-10** — CI build, Pages deploy va foydalanuvchining telefon/desktop ko‘rigidan o‘tkazish. Canva-uslubidagi joylashuv hozircha vizual qabul sinovidan o‘tmagan.
+
 ### 2026-11-30 — 07 Studio jonli preview UX tuzatishi
 - [x] **UX-07-01** — Foydalanuvchi sinovda 07-sahifada boshqaruvlar va vizual preview bir joyda emasligi, vaqt/sahna tahririda asosiy sahna ko‘rinmay qolishi haqida xabar berdi.
 - [~] **UX-07-02** — Preview sarlavhasiga tanlangan sahna nomi va davomiyligi chiqarildi; boshqaruv ikonkalari preview playback paneliga ko‘chirildi. Kod commitlari: [App.tsx](https://github.com/Parviz1999-yg/Next.app/commit/092d11bcfa019825bcbf8fd8632ef0c45c1e29c8), [styles.css](https://github.com/Parviz1999-yg/Next.app/commit/92a9a394d29ad1b214c8f3fe8bab5605f05e77a7).
@@ -248,9 +256,9 @@ Har bir vazifa uchun:
 
 ## 8. Hozirgi navbatdagi yagona ish
 
-**UX-07-04 — 07 Studio preview joylashuvi va jonli boshqaruvni tekshirish.**
+**UX-07-10 — Canva-uslubidagi 07 Studio layout’ni build va qurilmada tekshirish.**
 
-Holat: [~] Kod o‘zgartirildi; build/deploy va foydalanuvchi telefonidagi qayta sinov kutilmoqda.
+Holat: [~] Uch ustunli editor, timeline playhead va vaqt tahriri qo‘shildi; build/deploy va foydalanuvchi qurilmasidagi qabul sinovi kutilmoqda.
 
 2026-11-30 tekshiruvi:
 - [x] Repository tarkibi va `package.json` tekshirildi: loyiha Vite asosidagi React/TypeScript web ilova.
@@ -268,7 +276,7 @@ P0-04’ni yakunlash uchun:
 4. Brauzerda xato ko‘rinsa, skrinshot yoki xato matni yuboriladi; console tekshiruvi imkon bo‘lsa alohida bajariladi.
 5. Faqat real tekshiruv natijalari hujjatlashtirilgandan keyin P0-04 yakunlanadi.
 
-Keyingi yagona ish: yangi deploy’dan so‘ng 07 Studio’da sahna nomi/vaqtini tahrirlash, preview’ning doim ko‘rinishini va boshqaruv tugmalarining joylashuvini telefonda tekshirish.
+Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va telefonda chap sahna paneli, markaziy preview, o‘ng inspector va pastki timeline ishlashini tasdiqlash.
 
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
