@@ -145,6 +145,12 @@ Har bir vazifa uchun:
 - [x] **PAGES-04** — Deploy run `46361290524` muvaffaqiyatli tugadi; barcha deployment bosqichlari success.
 - [!] **P0-04** — Hosting deploy qilingan, lekin real brauzer/mobile viewport/console sinovi hali ochiq.
 
+### 2026-11-30 — 07 Studio jonli preview UX tuzatishi
+- [x] **UX-07-01** — Foydalanuvchi sinovda 07-sahifada boshqaruvlar va vizual preview bir joyda emasligi, vaqt/sahna tahririda asosiy sahna ko‘rinmay qolishi haqida xabar berdi.
+- [~] **UX-07-02** — Preview sarlavhasiga tanlangan sahna nomi va davomiyligi chiqarildi; boshqaruv ikonkalari preview playback paneliga ko‘chirildi. Kod commitlari: [App.tsx](https://github.com/Parviz1999-yg/Next.app/commit/092d11bcfa019825bcbf8fd8632ef0c45c1e29c8), [styles.css](https://github.com/Parviz1999-yg/Next.app/commit/92a9a394d29ad1b214c8f3fe8bab5605f05e77a7).
+- [~] **UX-07-03** — Mobil ko‘rinishda preview + playback paneli sticky ish maydoni qilindi; sahna sozlamalari pastda qoladi, tahrir vaqtida vizual preview ekranda saqlanadi.
+- [ ] **UX-07-04** — GitHub Actions build/deploy natijasi va telefonda real ko‘rinish qayta tekshirilishi kerak. Kod o‘zgarishi hozircha foydalanuvchi qurilmasida tasdiqlanmagan.
+
 ### 2026-11-30 — P0-04 muhit auditi
 - [x] **AUDIT-01** — Repository va CI workflow tekshirildi: hozircha build bor, lekin avtomatik preview deploy yo‘q.
 - [x] **AUDIT-02** — Interaktiv brauzer avtomatlashtirish vositasi ushbu ish muhitida mavjud emasligi aniqlandi.
@@ -242,9 +248,9 @@ Har bir vazifa uchun:
 
 ## 8. Hozirgi navbatdagi yagona ish
 
-**P0-04 — Web ilovani real brauzerda tekshirish.**
+**UX-07-04 — 07 Studio preview joylashuvi va jonli boshqaruvni tekshirish.**
 
-Holat: [ ] qisman bajarilgan; hosting ishga tushgan, real brauzer sinovi qolgan.
+Holat: [~] Kod o‘zgartirildi; build/deploy va foydalanuvchi telefonidagi qayta sinov kutilmoqda.
 
 2026-11-30 tekshiruvi:
 - [x] Repository tarkibi va `package.json` tekshirildi: loyiha Vite asosidagi React/TypeScript web ilova.
@@ -262,7 +268,7 @@ P0-04’ni yakunlash uchun:
 4. Brauzerda xato ko‘rinsa, skrinshot yoki xato matni yuboriladi; console tekshiruvi imkon bo‘lsa alohida bajariladi.
 5. Faqat real tekshiruv natijalari hujjatlashtirilgandan keyin P0-04 yakunlanadi.
 
-Keyingi yagona ish: foydalanuvchi qurilmasida Pages URL’ni ochib, asosiy interfeysning yuklanishini tasdiqlash.
+Keyingi yagona ish: yangi deploy’dan so‘ng 07 Studio’da sahna nomi/vaqtini tahrirlash, preview’ning doim ko‘rinishini va boshqaruv tugmalarining joylashuvini telefonda tekshirish.
 
 ## 9. Har bir keyingi suhbat uchun ish protokoli
 
