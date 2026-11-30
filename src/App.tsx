@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, ArrowRight, AudioLines, Check, CircleHelp,
   Clapperboard, Copy, Ellipsis, Eye, Film, FolderOpen,
-  Layers3, LayoutGrid, Menu, MoreHorizontal, Pause, Play,
+  Layers3, LayoutGrid, Menu, Pause, Play,
   Plus, Redo2, Save, Sparkles, Square, Undo2, WandSparkles, X
 } from "lucide-react";
 
