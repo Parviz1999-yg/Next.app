@@ -366,9 +366,11 @@ export function isEditorProject(value: unknown): value is EditorProject {
     && typeof project.height === "number";
 }
 
-export function loadEditorProject(storage: Pick<Storage, "getItem"> = window.localStorage): EditorProject | null {
+export function loadEditorProject(storage?: Pick<Storage, "getItem">): EditorProject | null {
   try {
-    const raw = storage.getItem(EDITOR_STORAGE_KEY);
+    const target = storage ?? (typeof window !== "undefined" ? window.localStorage : undefined);
+    if (!target) return null;
+    const raw = target.getItem(EDITOR_STORAGE_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     return isEditorProject(parsed) ? parsed : null;
@@ -379,12 +381,33 @@ export function loadEditorProject(storage: Pick<Storage, "getItem"> = window.loc
 
 export function saveEditorProject(
   project: EditorProject,
-  storage: Pick<Storage, "setItem"> = window.localStorage,
+  storage?: Pick<Storage, "setItem">,
   now = new Date().toISOString()
 ): EditorProject {
+  const target = storage ?? (typeof window !== "undefined" ? window.localStorage : undefined);
+  if (!target) throw new Error("Local storage is not available in this environment.");
   const updated: EditorProject = { ...project, updatedAt: now };
-  storage.setItem(EDITOR_STORAGE_KEY, JSON.stringify(updated));
+  target.setItem(EDITOR_STORAGE_KEY, JSON.stringify(updated));
   return updated;
+}
+
+export function projectToLegacyScenes(project: EditorProject): LegacyScene[] {
+  return [...project.scenes]
+    .sort((a, b) => a.order - b.order)
+    .map((scene, index) => {
+      const textElements = scene.tracks
+        .flatMap(track => track.elements)
+        .filter((element): element is TextElement => element.kind === "text");
+      const titleElement = textElements.find(element => element.name === "Sarlavha") ?? textElements[0];
+      const subtitleElement = textElements.find(element => element.name === "Izoh") ?? textElements[1];
+      const numericId = Number(scene.id.replace(/^scene-/, ""));
+      return {
+        id: Number.isFinite(numericId) ? numericId : index + 1,
+        title: titleElement?.content ?? scene.name,
+        subtitle: subtitleElement?.content ?? "",
+        duration: Math.max(1, Math.round(scene.durationMs / 1000))
+      };
+    });
 }
 
 export function createInitialEditorProject(studioId: StudioId = "TA"): EditorProject {
