@@ -529,6 +529,9 @@ export function saveEditorProject(
   const target = storage ?? (typeof window !== "undefined" ? window.localStorage : undefined);
   if (!target) throw new Error("Local storage is not available in this environment.");
   const updated: EditorProject = { ...project, updatedAt: now };
+  if (!isEditorProject(updated)) {
+    throw new Error("Invalid editor project: nested project data failed validation.");
+  }
   target.setItem(EDITOR_STORAGE_KEY, JSON.stringify(updated));
   return updated;
 }
