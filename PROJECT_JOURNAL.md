@@ -327,3 +327,15 @@ Keyingi yagona ish: yangi build/deploy natijasini tekshirish, so‘ng desktop va
 - [!] Build va deploy ushbu o‘zgarishlardan keyin tekshiriladi; haqiqiy telefon ekranida yakuniy qabul sinovi hali bajarilmagan.
 
 **Keyingi yagona ish:** UX-07-15 — build/deploy natijasini tekshirish va foydalanuvchi telefonida sticky preview hamda tool panelni qabul qilish.
+
+
+### UX-07-15 — Preview’ni haqiqiy fixed panelga ajratish (2026-11-30)
+- [x] Mobil 07 Studio yuqori toolbar yashirildi; ortiqcha “STUDIO ISH MAYDONI” va sahna soni qatori olib tashlandi.
+- [x] Preview ustidagi “JONLI SAHNA” va 9:16/davomiylik qatori mobil ko‘rinishda yashirildi.
+- [x] Preview `position: fixed` orqali sahifa oqimidan ajratildi: telefon sahifasi aylantirilganda preview yuqorida qoladi.
+- [x] Preview balandligi va playback boshqaruvi qisqartirildi; faqat asosiy play/stop va vaqt ko‘rsatkichi qoldi.
+- [x] Timeline preview paneli egallagan joydan keyin boshlanadi; sozlamalar mustaqil scroll qilinadi.
+- [x] Pastki asboblar paneli viewport pastiga fixed qilindi.
+- [!] Build/deploy va haqiqiy telefonda tekshiruv kutilmoqda.
+
+**Keyingi yagona ish:** UX-07-16 — build/deploy natijasini tekshirish; telefonda preview fixed holatini va sozlamalar scroll’ini tasdiqlash.
